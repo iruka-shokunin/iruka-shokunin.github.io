@@ -17,8 +17,15 @@ export type Shop = {
   mapUrl: string;
   officialUrl?: string | null;
   status: string;
+  /** One photo. Prefer `photos` when a shop has several. */
   photo?: ShopPhoto;
+  photos?: ShopPhoto[];
 };
+
+export function shopPhotos(shop: Shop): ShopPhoto[] {
+  if (shop.photos && shop.photos.length > 0) return shop.photos;
+  return shop.photo ? [shop.photo] : [];
+}
 
 const PREFECTURE_REGION: Record<string, Region> = {
   北海道: "北海道",
@@ -104,6 +111,10 @@ export const shops: Shop[] = [
     mapUrl: "https://maps.app.goo.gl/mTzg81LDudJUHoD28",
     officialUrl: "https://www.yakiniku-taizan.com/",
     status: "営業中",
+    photos: [
+      { src: "/shops/taizan-tan.webp", alt: "泰山の牛タン" },
+      { src: "/shops/taizan-rosu.webp", alt: "泰山のロース" },
+    ],
   },
   {
     name: "そば処 べにばな庵",
@@ -149,6 +160,21 @@ export const shops: Shop[] = [
     status: "営業中",
   },
   {
+    name: "オールド・スパゲティ・ファクトリー 名古屋店",
+    area: "名古屋市南区三条",
+    prefecture: "愛知県",
+    genre: "パスタ・洋食",
+    comment:
+      "学生のときにアメリカで食べて感動した店。帰国して母に話したら『日本にもあるよ』と言われてびっくり。昔は関東にも何店舗かあって、川越店にも行った。神戸店も名古屋店もメニューは同じで、おすすめはブラウンバター＆ミゼトラチーズのスパゲティ。",
+    xUrl: null,
+    mapUrl: "https://maps.app.goo.gl/2XxcbVC2ELr921Jz9",
+    status: "営業中",
+    photos: [
+      { src: "/shops/osf-nagoya-mizithra.webp", alt: "名古屋店のミゼトラチーズのスパゲティ" },
+      { src: "/shops/osf-nagoya-carbonara.webp", alt: "名古屋店のカルボナーラ" },
+    ],
+  },
+  {
     name: "焼肉 燈道",
     area: "長浜市",
     prefecture: "滋賀県",
@@ -167,6 +193,18 @@ export const shops: Shop[] = [
     xUrl: null,
     mapUrl: "https://maps.app.goo.gl/67urSrwewVEYZ21U6",
     status: "営業中",
+  },
+  {
+    name: "オールド・スパゲティ・ファクトリー 神戸店",
+    area: "神戸市中央区東川崎町（ハーバーランド）",
+    prefecture: "兵庫県",
+    genre: "パスタ・洋食",
+    comment:
+      "学生のときにアメリカで食べて感動した店。帰国して母に話したら『日本にもあるよ』と言われてびっくり。昔は関東にも何店舗かあって、川越店にも行った。神戸店も名古屋店もメニューは同じで、おすすめはブラウンバター＆ミゼトラチーズのスパゲティ。",
+    xUrl: null,
+    mapUrl: "https://maps.app.goo.gl/UeLTWkBcPxq1edei8",
+    status: "営業中",
+    photo: { src: "/shops/osf-kobe-mizithra.webp", alt: "神戸店で食べたミゼトラチーズのスパゲティ" },
   },
   {
     name: "肉料理 ひら井 八坂通り店",

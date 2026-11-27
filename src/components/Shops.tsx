@@ -1,4 +1,4 @@
-import { shopsByRegion, type Shop } from "../data/shops.ts";
+import { shopPhotos, shopsByRegion, type Shop, type ShopPhoto } from "../data/shops.ts";
 import { useLang } from "../lang.tsx";
 import { cn } from "../lib/utils.ts";
 
@@ -37,6 +37,62 @@ export function Shops({ items }: { items?: Shop[] }) {
   );
 }
 
+function ShopPhotos({ photos }: { photos: ShopPhoto[] }) {
+  if (photos.length === 0) return null;
+  const frame = "relative overflow-hidden rounded-t-[1.15rem] border-b-4 border-black bg-yellow";
+  if (photos.length === 1) {
+    const photo = photos[0]!;
+    return (
+      <div className={frame}>
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          width={720}
+          height={720}
+          loading="lazy"
+          decoding="async"
+          className="aspect-square w-full object-cover"
+        />
+        <span aria-hidden="true" className="absolute -top-1 left-6 h-5 w-14 -rotate-6 bg-yellow/90" />
+      </div>
+    );
+  }
+  if (photos.length === 2) {
+    return (
+      <div className={cn(frame, "grid grid-cols-2")}>
+        {photos.map((photo, index) => (
+          <img
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
+            width={720}
+            height={720}
+            loading="lazy"
+            decoding="async"
+            className={cn("aspect-square w-full object-cover", index === 0 && "border-r-4 border-black")}
+          />
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className={cn(frame, "flex snap-x snap-mandatory overflow-x-auto")}>
+      {photos.map((photo) => (
+        <img
+          key={photo.src}
+          src={photo.src}
+          alt={photo.alt}
+          width={720}
+          height={720}
+          loading="lazy"
+          decoding="async"
+          className="aspect-square w-1/2 shrink-0 snap-start border-r-4 border-black object-cover last:border-r-0"
+        />
+      ))}
+    </div>
+  );
+}
+
 function ShopCard({ shop, tilt }: { shop: Shop; tilt: string }) {
   const { t } = useLang();
   return (
@@ -46,20 +102,7 @@ function ShopCard({ shop, tilt }: { shop: Shop; tilt: string }) {
         tilt,
       )}
     >
-      {shop.photo ? (
-        <div className="relative overflow-hidden rounded-t-[1.15rem] border-b-4 border-black bg-yellow">
-          <img
-            src={shop.photo.src}
-            alt={shop.photo.alt}
-            width={720}
-            height={720}
-            loading="lazy"
-            decoding="async"
-            className="aspect-square w-full object-cover"
-          />
-          <span aria-hidden="true" className="absolute -top-1 left-6 h-5 w-14 -rotate-6 bg-yellow/90" />
-        </div>
-      ) : null}
+      <ShopPhotos photos={shopPhotos(shop)} />
       <div className="flex flex-1 flex-col p-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <p className="text-xs font-black">{shop.prefecture}・{shop.area}</p>

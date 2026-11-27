@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Shops } from "../components/Shops.tsx";
 import { LangProvider } from "../lang.tsx";
-import { REGIONS, shops, shopsByRegion, type Shop } from "./shops.ts";
+import { REGIONS, shopPhotos, shops, shopsByRegion, type Shop } from "./shops.ts";
 
 function markup(items?: Shop[]) {
   return renderToStaticMarkup(createElement(LangProvider, null, createElement(Shops, { items })));
@@ -23,6 +23,29 @@ describe("secret shops", () => {
     expect(html).toContain("営業時間・定休日は変わることがあります。お出かけ前にお店の情報をご確認ください。");
     expect(html).toContain('alt="鳥伴のぼんじり"');
     expect(html).toContain('src="/shops/torihan-bonjiri.webp"');
+    expect(html).toContain("学生のときにアメリカで食べて感動した店。");
+    expect(html).toContain("びっくり。昔は関東にも何店舗かあって、川越店にも行った。");
+    expect(html).toContain("ブラウンバター＆ミゼトラチーズのスパゲティ。");
+    expect(html).not.toContain("ミズィトラ");
+    expect(html).toContain('alt="神戸店で食べたミゼトラチーズのスパゲティ"');
+    expect(html).toContain('src="/shops/osf-kobe-mizithra.webp"');
+    expect(html).toContain('alt="名古屋店のミゼトラチーズのスパゲティ"');
+    expect(html).toContain('src="/shops/osf-nagoya-mizithra.webp"');
+    expect(html).toContain('alt="名古屋店のカルボナーラ"');
+    expect(html).toContain('src="/shops/osf-nagoya-carbonara.webp"');
+    expect(html).toContain('alt="泰山の牛タン"');
+    expect(html).toContain('src="/shops/taizan-tan.webp"');
+    expect(html).toContain('alt="泰山のロース"');
+    expect(html).toContain('src="/shops/taizan-rosu.webp"');
+    const nagoya = shops.find((shop) => shop.name === "オールド・スパゲティ・ファクトリー 名古屋店");
+    expect(shopPhotos(nagoya!).map((photo) => photo.src)).toEqual([
+      "/shops/osf-nagoya-mizithra.webp",
+      "/shops/osf-nagoya-carbonara.webp",
+    ]);
+    const byRegion = Object.fromEntries(shopsByRegion().map((group) => [group.region, group.shops.map((shop) => shop.name)]));
+    expect(byRegion["中部/東海"]).toContain("オールド・スパゲティ・ファクトリー 名古屋店");
+    expect(byRegion["近畿"]).toContain("オールド・スパゲティ・ファクトリー 神戸店");
+    expect(byRegion["中部/東海"]).not.toContain("オールド・スパゲティ・ファクトリー 神戸店");
     expect(html).toContain('rel="noopener noreferrer"');
     expect(html).toContain('target="_blank"');
     expect(html).toContain("仙台市青葉区国分町");
@@ -61,5 +84,18 @@ describe("secret shops", () => {
     ]);
     expect(withPhoto).toContain('src="/shops/later.webp"');
     expect(withPhoto).toContain('alt="仮の写真"');
+    const pair = markup([
+      {
+        ...blank,
+        comment: "ふたつ",
+        photos: [
+          { src: "/shops/a.webp", alt: "一枚目" },
+          { src: "/shops/b.webp", alt: "二枚目" },
+        ],
+      },
+    ]);
+    expect(pair).toContain('alt="一枚目"');
+    expect(pair).toContain('alt="二枚目"');
+    expect(shopPhotos({ ...blank, photos: [{ src: "/a.webp", alt: "a" }, { src: "/b.webp", alt: "b" }] })).toHaveLength(2);
   });
 });
