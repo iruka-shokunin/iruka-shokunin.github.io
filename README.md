@@ -21,7 +21,7 @@ npm run preview
 
 ## お問い合わせフォーム
 
-受け取りは Google ドライブ（Apps Script）に決めました。画面の送信先はまだ空なので、「送信先が未設定です」のままです。貼り方は `contact/README-ja.md` です。変えるのは `src/contact-config.ts` の `endpoint: ""` だけです。
+受け取りは Google ドライブ（Apps Script）です。送信先の URL は `src/contact-config.ts` の `endpoint` です。`endpoint` を空に戻すと、画面は「送信先が未設定です」に戻ります。手順は `contact/README-ja.md` です。
 
 送信先は `src/contact-config.ts` だけを編集します。
 

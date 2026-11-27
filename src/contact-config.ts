@@ -8,8 +8,7 @@
  * and does not send.
  *
  * provider は "gas" のままにします。
- * ウェブアプリの URL が手元に来たら、下の endpoint の "" の中だけを
- * https://script.google.com/macros/s/.../exec に差し替えます。
+ * endpoint は、デプロイ済みウェブアプリの /exec URL です。
  * 手順は contact/README-ja.md。個人のメールアドレスはここにも書きません。
  *
  * emailRequired: false ならメールは任意（入力されたときだけ形式を確認）。
@@ -19,7 +18,8 @@ export type ContactProvider = "forminit" | "formspree" | "web3forms" | "gas";
 
 export const contactConfig = {
   provider: "gas" as ContactProvider,
-  endpoint: "",
+  endpoint:
+    "https://script.google.com/macros/s/AKfycbyn8lGoGEXaTMUyRw2dewP-IPWZJoIxuj7hvr-WF_fl1JhaoT3-Ng3WQQaT5ujPuasv/exec",
   emailRequired: false,
   maxTotalBytes: 10 * 1024 * 1024,
   maxFiles: 8,

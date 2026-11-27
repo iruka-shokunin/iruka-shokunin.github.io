@@ -3,13 +3,16 @@ import { contactConfig } from "./contact-config.ts";
 import { copy } from "./i18n.ts";
 
 describe("profile copy", () => {
-  it("keeps the motto and the unconfigured contact endpoint", () => {
+  it("keeps the motto and the Apps Script endpoint, with no private email", () => {
     expect(`${copy.ja.heroMottoBefore}${copy.ja.heroMottoMid}${copy.ja.heroMottoEm}`).toBe(
       "見えない所こそ、丁寧に。",
     );
-    expect(contactConfig.endpoint).toBe("");
+    expect(contactConfig.provider).toBe("gas");
+    expect(contactConfig.endpoint).toBe(
+      "https://script.google.com/macros/s/AKfycbyn8lGoGEXaTMUyRw2dewP-IPWZJoIxuj7hvr-WF_fl1JhaoT3-Ng3WQQaT5ujPuasv/exec",
+    );
+    expect(JSON.stringify(contactConfig)).not.toMatch(/@/);
     expect(copy.ja.unconfiguredTitle).toBe("送信先が未設定です");
-    expect(copy.ja.notSent).toContain("未設定");
     expect(copy.ja.stats.yearsSuffix).toBe("年+");
   });
 

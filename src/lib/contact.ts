@@ -117,11 +117,13 @@ export async function submitContact(
       config.provider === "gas"
         ? await fetchImpl(config.endpoint.trim(), {
             method: "POST",
+            redirect: "follow",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               name: input.name,
               email: input.email,
               message: input.message,
+              honey: input.honey,
               images: await Promise.all(input.files.map(fileToPayload)),
             }),
           })
@@ -130,6 +132,13 @@ export async function submitContact(
             headers: { Accept: "application/json" },
             body: multipartBody(input, config),
           });
+
+    // Apps Script answers with a 302 to script.googleusercontent.com.
+    // A readable {ok:true} is the result we want. An opaque redirect
+    // still means the browser accepted the POST, so that counts as sent.
+    if (response.type === "opaque" || response.type === "opaqueredirect") {
+      return { status: "sent" };
+    }
 
     const text = await response.text();
     if (!response.ok) {

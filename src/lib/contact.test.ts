@@ -166,8 +166,21 @@ describe("submitContact", () => {
     });
     expect(sent.status).toBe("sent");
     expect(contentType).toContain("text/plain");
-    expect(payload).toContain("現場から");
-    expect(JSON.parse(payload).images[0].filename).toBe("a.png");
+    const parsed = JSON.parse(payload) as {
+      name: string;
+      email: string;
+      message: string;
+      honey: string;
+      images: { filename: string; mimeType: string; base64: string }[];
+    };
+    expect(parsed.name).toBe("太郎");
+    expect(parsed.email).toBe("taro@example.com");
+    expect(parsed.message).toBe("現場から");
+    expect(parsed.honey).toBe("");
+    expect(parsed.images).toHaveLength(1);
+    expect(parsed.images[0]?.filename).toBe("a.png");
+    expect(parsed.images[0]?.mimeType).toBe("image/png");
+    expect(parsed.images[0]?.base64).toBe(btoa(String.fromCharCode(0, 0, 0)));
 
     let called = false;
     const honey = await submitContact({ ...value, honey: "bot" }, gas, async () => {
@@ -176,6 +189,17 @@ describe("submitContact", () => {
     });
     expect(honey.status).toBe("sent");
     expect(called).toBe(false);
+
+    const opaque = await submitContact(value, gas, async () => {
+      return { type: "opaqueredirect", ok: false, status: 0, text: async () => "" } as Response;
+    });
+    expect(opaque.status).toBe("sent");
+
+    const rejected = await submitContact(value, gas, async () => {
+      return new Response(JSON.stringify({ ok: false, error: "too many images" }), { status: 200 });
+    });
+    expect(rejected.status).toBe("error");
+    if (rejected.status === "error") expect(rejected.detail).toBe("too many images");
   });
 
   it("surfaces a server error without pretending success", async () => {
