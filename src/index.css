@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Dela Gothic One", "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --color-ink: #16130f;
+  --color-paper: #f3ecdf;
+  --color-cream: #fffaf3;
+  --color-yellow: #ffe14a;
+  --color-magenta: #ff2d78;
+  --color-cyan: #3de7ff;
+  --color-orange: #ff6a1a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #ffe14a;
+    color: #16130f;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3de7ff;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.caution {
+  background: repeating-linear-gradient(
+    -45deg,
+    #16130f 0 8px,
+    #ffe14a 8px 16px
+  );
+}
+
+.halftone {
+  background-image: radial-gradient(rgb(22 19 15 / 0.16) 0.85px, transparent 0.95px);
+  background-size: 8px 8px;
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}

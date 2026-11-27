@@ -1,0 +1,41 @@
+import { useEffect } from "react";
+import { About } from "./components/About.tsx";
+import { BackToTop } from "./components/BackToTop.tsx";
+import { ContactForm } from "./components/ContactForm.tsx";
+import { Footer } from "./components/Footer.tsx";
+import { Header } from "./components/Header.tsx";
+import { Hero } from "./components/Hero.tsx";
+import { Marquee } from "./components/Marquee.tsx";
+import { Works } from "./components/Works.tsx";
+import { LangProvider, useLang } from "./lang.tsx";
+
+function Shell() {
+  const { lang } = useLang();
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  return (
+    <>
+      <Header />
+      <main id="content">
+        <Hero />
+        <Marquee />
+        <Works />
+        <About />
+        <ContactForm />
+      </main>
+      <Footer />
+      <BackToTop />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <LangProvider>
+      <Shell />
+    </LangProvider>
+  );
+}
