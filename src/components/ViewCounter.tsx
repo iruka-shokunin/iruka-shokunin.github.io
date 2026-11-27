@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   fetchStats,
   isSkipCount,
@@ -22,7 +22,7 @@ type PanelState =
 
 export function ViewCounter({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [taps, setTaps] = useState<number[]>([]);
+  const taps = useRef<number[]>([]);
   const [panel, setPanel] = useState<PanelState>({ kind: "loading" });
   const [skip, setSkip] = useState(false);
 
@@ -52,8 +52,8 @@ export function ViewCounter({ children }: { children: ReactNode }) {
   }, [open]);
 
   const onSecretTap = () => {
-    const next = noteSecretTap(taps, Date.now());
-    setTaps(next.times);
+    const next = noteSecretTap(taps.current, Date.now());
+    taps.current = next.times;
     if (next.opened) setOpen(true);
   };
 
