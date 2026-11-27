@@ -171,12 +171,46 @@
   }
 }
 
+@keyframes quiz-reveal {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: rotate(-3deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes quiz-confetti {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(9rem) rotate(160deg);
+  }
+}
+
+.quiz-reveal {
+  animation: quiz-reveal 0.55s ease both;
+}
+
+.quiz-confetti {
+  animation: quiz-confetti 0.9s ease-in forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
   .bob,
   .spin-slow,
   .toast-pop,
-  .marquee-track {
+  .marquee-track,
+  .quiz-reveal,
+  .quiz-confetti {
     animation: none;
   }
 

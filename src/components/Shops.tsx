@@ -1,12 +1,37 @@
-import { shopPhotos, shopsByRegion, type Shop, type ShopPhoto } from "../data/shops.ts";
+import { useEffect, useState, type FormEvent } from "react";
+import { shopPhotos, shops, shopsByRegion, type Shop, type ShopPhoto } from "../data/shops.ts";
 import { useLang } from "../lang.tsx";
+import { answerMatches, hintsAfterWrong, QUIZ_STORAGE_KEY, revealNextHint, YOUTUBE_CHANNEL } from "../lib/aikotoba.ts";
 import { cn } from "../lib/utils.ts";
 
 const TILT = ["-rotate-1", "rotate-1", "-rotate-2", "rotate-2"] as const;
+const CONFETTI = ["bg-yellow", "bg-magenta", "bg-cyan", "bg-black", "bg-white"] as const;
 
-export function Shops({ items }: { items?: Shop[] }) {
+export function Shops({ items = shops, unlocked: unlockedProp }: { items?: Shop[]; unlocked?: boolean }) {
   const { t } = useLang();
-  const groups = shopsByRegion(items);
+  const posted = shopsByRegion(items.filter((shop) => shop.xUrl));
+  const hidden = shopsByRegion(items.filter((shop) => !shop.xUrl));
+  const [unlocked, setUnlocked] = useState(unlockedProp ?? false);
+  const [justSolved, setJustSolved] = useState(false);
+
+  useEffect(() => {
+    if (unlockedProp) return;
+    try {
+      if (localStorage.getItem(QUIZ_STORAGE_KEY) === "1") setUnlocked(true);
+    } catch {
+      /* Private mode can block storage. The quiz still works for this visit. */
+    }
+  }, [unlockedProp]);
+
+  const solve = () => {
+    setUnlocked(true);
+    setJustSolved(true);
+    try {
+      localStorage.setItem(QUIZ_STORAGE_KEY, "1");
+    } catch {
+      /* The cards stay open for this visit even if storage is blocked. */
+    }
+  };
 
   return (
     <section id="shops" data-section="shops" className="overflow-hidden px-4 py-16 sm:py-20">
@@ -15,25 +40,188 @@ export function Shops({ items }: { items?: Shop[] }) {
           <span className="pop-ink">{t.shopsTitle}</span>
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed font-bold sm:text-lg">{t.shopsLead}</p>
-        <div className="mt-10 grid gap-12">
-          {groups.map((group) => (
-            <div key={group.region}>
-              <h3 className="inline-block -rotate-1 rounded-full border-4 border-black bg-cyan px-3 py-1 text-sm font-black text-white shadow-[4px_4px_0_#000]">
-                {group.region}
-              </h3>
-              <ul className="mt-5 grid gap-6 sm:grid-cols-2">
-                {group.shops.map((shop, index) => (
-                  <li key={shop.name}>
-                    <ShopCard shop={shop} tilt={TILT[index % TILT.length] ?? "-rotate-1"} />
-                  </li>
+        <ShopGroups groups={posted} />
+        <PasswordQuiz solved={unlocked} celebrate={justSolved} onSolve={solve} />
+        {hidden.length > 0 ? (
+          <div className="mt-10" data-secret={unlocked ? "open" : "locked"}>
+            <h3 className="font-display text-3xl leading-tight sm:text-4xl">{t.quizSecretTitle}</h3>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed font-bold">{t.quizSecretLead}</p>
+            {unlocked ? (
+              <ShopGroups groups={hidden} reveal />
+            ) : (
+              <div className="mt-6 grid gap-10">
+                {hidden.map((group) => (
+                  <div key={group.region}>
+                    <h4 className="inline-block -rotate-1 rounded-full border-4 border-black bg-cyan px-3 py-1 text-sm font-black text-white shadow-[4px_4px_0_#000]">
+                      {group.region}
+                    </h4>
+                    <ul className="mt-5 grid gap-6 sm:grid-cols-2">
+                      {group.shops.map((shop, index) => (
+                        <li key={`${group.region}-${shop.genre}-${index}`}>
+                          <LockedCard region={group.region} genre={shop.genre} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+              </div>
+            )}
+          </div>
+        ) : null}
         <p className="mt-10 max-w-2xl text-sm leading-relaxed font-bold">{t.shopsNote}</p>
       </div>
     </section>
+  );
+}
+
+function ShopGroups({
+  groups,
+  reveal = false,
+}: {
+  groups: ReturnType<typeof shopsByRegion>;
+  reveal?: boolean;
+}) {
+  return (
+    <div className="mt-10 grid gap-12">
+      {groups.map((group) => (
+        <div key={group.region}>
+          <h3 className="inline-block -rotate-1 rounded-full border-4 border-black bg-cyan px-3 py-1 text-sm font-black text-white shadow-[4px_4px_0_#000]">
+            {group.region}
+          </h3>
+          <ul className="mt-5 grid gap-6 sm:grid-cols-2">
+            {group.shops.map((shop, index) => (
+              <li key={shop.name} className={reveal ? "quiz-reveal" : undefined} style={reveal ? { animationDelay: `${index * 70}ms` } : undefined}>
+                <ShopCard shop={shop} tilt={TILT[index % TILT.length] ?? "-rotate-1"} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function LockedCard({ region, genre }: { region: string; genre: string }) {
+  return (
+    <article className="relative flex h-full min-h-40 flex-col justify-between overflow-hidden rounded-3xl border-4 border-black bg-white p-4 shadow-[8px_8px_0_#000]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-16 border-b-4 border-black bg-[repeating-linear-gradient(135deg,#eee_0_8px,#fff_8px_16px)] blur-[1px]" />
+      <span aria-hidden="true" className="absolute -top-3 right-4 grid h-14 w-14 rotate-6 place-items-center rounded-full border-4 border-black bg-yellow shadow-[4px_4px_0_#000]">
+        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="black" strokeWidth="2.4">
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </svg>
+      </span>
+      <p className="relative text-xs font-black">{region}</p>
+      <p className="relative mt-8 text-lg font-black">{genre}</p>
+    </article>
+  );
+}
+
+function PasswordQuiz({
+  solved,
+  celebrate,
+  onSolve,
+}: {
+  solved: boolean;
+  celebrate: boolean;
+  onSolve: () => void;
+}) {
+  const { t, lang } = useLang();
+  const hints = t.quizHints;
+  const [shown, setShown] = useState(0);
+  const [wrongs, setWrongs] = useState(0);
+  const [message, setMessage] = useState<"correct" | "wrong" | null>(solved ? "correct" : null);
+  const [pending, setPending] = useState(false);
+
+  const showHint = () => setShown((count) => revealNextHint(count, hints.length));
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (solved || pending) return;
+    const value = String(new FormData(event.currentTarget).get("phrase") ?? "");
+    setPending(true);
+    void answerMatches(value).then((ok) => {
+      setPending(false);
+      if (ok) {
+        setMessage("correct");
+        onSolve();
+        return;
+      }
+      const nextWrongs = wrongs + 1;
+      setMessage("wrong");
+      setWrongs(nextWrongs);
+      setShown((visible) => hintsAfterWrong(visible, nextWrongs, hints.length));
+    });
+  };
+
+  return (
+    <div className="relative mt-12 rounded-3xl border-4 border-black bg-yellow p-4 shadow-[8px_8px_0_#000] sm:p-6">
+      {celebrate ? <Confetti /> : null}
+      <h3 className="font-display text-3xl leading-tight">{t.quizTitle}</h3>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed font-bold sm:text-base">{t.quizQuestion}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <a
+          href={YOUTUBE_CHANNEL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center rounded-full border-4 border-black bg-black px-3 text-sm font-black text-yellow shadow-[4px_4px_0_#ff3333]"
+        >
+          {t.quizYoutube}
+        </a>
+        <button
+          type="button"
+          onClick={showHint}
+          disabled={shown >= hints.length}
+          className="inline-flex min-h-11 items-center rounded-full border-4 border-black bg-white px-3 text-sm font-black shadow-[4px_4px_0_#000] disabled:opacity-50"
+        >
+          {t.quizHintButton}
+        </button>
+      </div>
+      {shown > 0 ? (
+        <ol className="mt-4 grid gap-2">
+          {hints.slice(0, shown).map((hint, index) => (
+            <li key={hint} className="rounded-2xl border-4 border-black bg-white px-3 py-2 text-sm font-bold">
+              {lang === "en" ? `Hint ${index + 1}` : `ヒント${index + 1}`}「{hint}」
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {solved ? (
+        <p className="mt-4 text-base font-black" role="status">{t.quizCorrect}</p>
+      ) : (
+        <form className="mt-4 flex flex-wrap gap-2" onSubmit={onSubmit}>
+          <label className="sr-only" htmlFor="shop-quiz-phrase">{t.quizInput}</label>
+          <input
+            id="shop-quiz-phrase"
+            name="phrase"
+            autoComplete="off"
+            className="min-h-11 min-w-0 flex-1 rounded-full border-4 border-black bg-white px-4 text-sm font-bold"
+          />
+          <button
+            type="submit"
+            disabled={pending}
+            className="inline-flex min-h-11 items-center rounded-full border-4 border-black bg-magenta px-4 text-sm font-black text-white shadow-[4px_4px_0_#000]"
+          >
+            {t.quizAnswer}
+          </button>
+        </form>
+      )}
+      {message === "wrong" && !solved ? <p className="mt-3 text-sm font-black" role="status">{t.quizWrong}</p> : null}
+    </div>
+  );
+}
+
+function Confetti() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex justify-center gap-3">
+      {CONFETTI.map((color, index) => (
+        <span
+          key={color}
+          className={cn("quiz-confetti mt-2 h-3 w-3 border-2 border-black", color)}
+          style={{ animationDelay: `${index * 40}ms` }}
+        />
+      ))}
+    </div>
   );
 }
 
