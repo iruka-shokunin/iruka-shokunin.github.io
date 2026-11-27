@@ -252,6 +252,7 @@ export function ContactForm() {
                   setDragOver(false);
                   addFiles(event.dataTransfer.files);
                 }}
+                data-testid="contact-drop"
                 className={cn(
                   "mt-2 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-4 border-dashed border-black bg-paper px-3 py-4 text-center text-sm font-black",
                   dragOver && "bg-yellow",

@@ -6,6 +6,8 @@ export const copy = {
     brand: "イルカ職人",
     nav: { works: "作品", stickers: "LINEスタンプ", about: "プロフィール", shops: "教えたくない店", contact: "お問い合わせ" },
     langLabel: "表示言語",
+    menuOpen: "メニューを開く",
+    menuClose: "メニューを閉じる",
     heroKicker: "通信工事歴 22年+　／　2003年9月から",
     heroLead:
       "NTTグループの通信線路工事を、2003年9月から続けています。光回線を含む経験は22年以上。現場は日本各地です。",
@@ -141,6 +143,8 @@ export const copy = {
     brand: "イルカ職人",
     nav: { works: "Works", stickers: "LINE stickers", about: "Profile", shops: "Hidden shops", contact: "Contact" },
     langLabel: "Language",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
     heroKicker: "22+ years on telecom lines  /  since September 2003",
     heroLead:
       "Telecom line work for the NTT group since September 2003, including fiber. More than 22 years, on job sites across Japan.",
