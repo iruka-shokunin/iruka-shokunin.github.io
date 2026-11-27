@@ -4,7 +4,7 @@ export const copy = {
   ja: {
     skip: "本文へ",
     brand: "イルカ職人",
-    nav: { works: "作品", stickers: "LINEスタンプ", about: "プロフィール", contact: "お問い合わせ" },
+    nav: { works: "作品", stickers: "LINEスタンプ", about: "プロフィール", shops: "教えたくない店", contact: "お問い合わせ" },
     langLabel: "表示言語",
     heroKicker: "通信工事歴 22年+　／　2003年9月から",
     heroLead:
@@ -43,6 +43,13 @@ export const copy = {
     nextWork: "次へ →",
     speech: "気軽にどうぞ",
     tags: ["光回線", "通信線路工事", "日本各地", "LINEスタンプ", "ジャズ"],
+    shopsTitle: "出張先の教えたくない店",
+    shopsLead: "全国の現場で見つけた、本当は教えたくないお店",
+    shopsMap: "地図で見る",
+    shopsPost: "Xで紹介した投稿",
+    shopsOfficial: "公式サイト",
+    shopsPending: "コメント準備中",
+    shopsNote: "営業時間・定休日は変わることがあります。お出かけ前にお店の情報をご確認ください。",
     filters: {
       all: "すべて",
       stamp: "スタンプ",
@@ -117,7 +124,7 @@ export const copy = {
   en: {
     skip: "Skip to content",
     brand: "イルカ職人",
-    nav: { works: "Works", stickers: "LINE stickers", about: "Profile", contact: "Contact" },
+    nav: { works: "Works", stickers: "LINE stickers", about: "Profile", shops: "Hidden shops", contact: "Contact" },
     langLabel: "Language",
     heroKicker: "22+ years on telecom lines  /  since September 2003",
     heroLead:
@@ -156,6 +163,13 @@ export const copy = {
     nextWork: "Next →",
     speech: "Say hello",
     tags: ["Fiber", "Telecom lines", "Across Japan", "LINE stickers", "Jazz"],
+    shopsTitle: "Shops from the road",
+    shopsLead: "Places found on job sites around Japan that are almost too good to share",
+    shopsMap: "View the map",
+    shopsPost: "The post on X",
+    shopsOfficial: "Official site",
+    shopsPending: "Comment coming soon",
+    shopsNote: "Hours and closing days change. Check the shop before you go.",
     filters: {
       all: "All",
       stamp: "Stickers",

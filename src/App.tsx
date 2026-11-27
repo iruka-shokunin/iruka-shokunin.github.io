@@ -6,6 +6,7 @@ import { Footer } from "./components/Footer.tsx";
 import { Header } from "./components/Header.tsx";
 import { Hero } from "./components/Hero.tsx";
 import { LineStamps } from "./components/LineStamps.tsx";
+import { Shops } from "./components/Shops.tsx";
 import { Marquee } from "./components/Marquee.tsx";
 import { ViewCounter } from "./components/ViewCounter.tsx";
 import { Works } from "./components/Works.tsx";
@@ -27,6 +28,7 @@ function Shell() {
         <Works />
         <LineStamps />
         <About />
+        <Shops />
         <ContactForm />
       </main>
       <Footer />
