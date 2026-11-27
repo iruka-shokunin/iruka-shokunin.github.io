@@ -7,6 +7,7 @@ import { Header } from "./components/Header.tsx";
 import { Hero } from "./components/Hero.tsx";
 import { LineStamps } from "./components/LineStamps.tsx";
 import { Marquee } from "./components/Marquee.tsx";
+import { ViewCounter } from "./components/ViewCounter.tsx";
 import { Works } from "./components/Works.tsx";
 import { LangProvider, useLang } from "./lang.tsx";
 
@@ -18,7 +19,7 @@ function Shell() {
   }, [lang]);
 
   return (
-    <>
+    <ViewCounter>
       <Header />
       <main id="content">
         <Hero />
@@ -30,7 +31,7 @@ function Shell() {
       </main>
       <Footer />
       <BackToTop />
-    </>
+    </ViewCounter>
   );
 }
 

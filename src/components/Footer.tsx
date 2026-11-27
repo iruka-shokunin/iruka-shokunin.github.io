@@ -1,4 +1,5 @@
 import { useLang } from "../lang.tsx";
+import { useSecretTap } from "./ViewCounter.tsx";
 
 const LINKS = [
   { href: "https://x.com/iruka_shokunin", label: "X" },
@@ -11,6 +12,7 @@ const LINKS = [
 
 export function Footer() {
   const { t } = useLang();
+  const onSecretTap = useSecretTap();
   return (
     <footer className="border-t-4 border-black bg-black px-4 py-8 text-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-4">
@@ -30,7 +32,14 @@ export function Footer() {
           ))}
         </ul>
         <p className="max-w-md text-sm text-white/80">{t.footerPrivacy}</p>
-        <p className="text-sm font-black text-yellow">© {t.footerRights}</p>
+        <button
+          type="button"
+          data-testid="view-stats-trigger"
+          onClick={onSecretTap}
+          className="w-fit touch-manipulation border-0 bg-transparent p-0 text-left font-sans text-sm font-black text-yellow"
+        >
+          © {t.footerRights}
+        </button>
       </div>
     </footer>
   );

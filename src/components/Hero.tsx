@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLang } from "../lang.tsx";
 import { Button } from "./ui/button.tsx";
 import { DrawingCanvas } from "./DrawingCanvas.tsx";
+import { useSecretTap } from "./ViewCounter.tsx";
 
 const SPRAY = ["#3B5BFB", "#FFD400"] as const;
 
@@ -11,6 +12,7 @@ export function Hero() {
   const [clearNonce, setClearNonce] = useState(0);
   const [drawMode, setDrawMode] = useState(() => window.matchMedia("(pointer: fine)").matches);
   const color = SPRAY[colorIndex] ?? SPRAY[0];
+  const onSecretTap = useSecretTap();
 
   return (
     <section id="top" data-section="hero" className="relative isolate overflow-hidden bg-paper">
@@ -65,9 +67,14 @@ export function Hero() {
               aria-hidden="true"
               className="absolute -right-1 -bottom-2 h-7 w-20 rotate-12 border border-black/30 bg-cyan/80"
             />
-            <span className="spin-slow absolute -bottom-4 -left-2 grid size-20 place-items-center rounded-full border-4 border-black bg-magenta font-latin text-sm text-white shadow-[4px_4px_0_#000]">
+            <button
+              type="button"
+              data-testid="view-stats-est"
+              onClick={onSecretTap}
+              className="spin-slow pointer-events-auto absolute -bottom-4 -left-2 grid size-20 cursor-default touch-manipulation place-items-center rounded-full border-4 border-black bg-magenta font-latin text-sm text-white shadow-[4px_4px_0_#000]"
+            >
               EST. 2003
-            </span>
+            </button>
             <span className="absolute -top-5 -right-3 grid size-24 place-items-center">
               <svg viewBox="0 0 100 100" className="absolute inset-0 drop-shadow-[3px_3px_0_#000]" aria-hidden="true">
                 <polygon
