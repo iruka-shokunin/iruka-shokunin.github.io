@@ -5,7 +5,7 @@ function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       className={cn(
-        "min-h-11 w-full border-[3px] border-ink bg-cream px-3 py-2 text-base text-ink shadow-[3px_3px_0_#16130f] placeholder:text-ink/40",
+        "min-h-12 w-full rounded-2xl border-4 border-black bg-white px-3 py-2 text-base text-ink shadow-[4px_4px_0_#000] placeholder:text-ink/40",
         className,
       )}
       {...props}

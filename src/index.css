@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Dela Gothic One", "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
-  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-  --color-ink: #16130f;
-  --color-paper: #f3ecdf;
-  --color-cream: #fffaf3;
-  --color-yellow: #ffe14a;
-  --color-magenta: #ff2d78;
-  --color-cyan: #3de7ff;
-  --color-orange: #ff6a1a;
+  --font-display: "Dela Gothic One", "M PLUS Rounded 1c", "Yu Gothic", "Hiragino Sans", sans-serif;
+  --font-sans: "M PLUS Rounded 1c", "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-latin: "Bangers", "Space Grotesk", sans-serif;
+  --font-grotesk: "Space Grotesk", "M PLUS Rounded 1c", sans-serif;
+  --color-ink: #000;
+  --color-paper: #f4f4ee;
+  --color-cream: #fffef8;
+  --color-yellow: #ffd400;
+  --color-magenta: #ff3333;
+  --color-cyan: #3b5bfb;
+  --color-orange: #ff7a00;
 }
 
 @layer base {
@@ -24,16 +26,29 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    font-weight: 500;
+    overflow-x: clip;
+  }
+
+  body::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
   }
 
   ::selection {
-    background: #ffe14a;
-    color: #16130f;
+    background: #ffd400;
+    color: #000;
   }
 
   :focus-visible {
-    outline: 2px solid #3de7ff;
+    outline: 3px solid #3b5bfb;
     outline-offset: 2px;
   }
 
@@ -44,17 +59,49 @@
   }
 }
 
-.caution {
-  background: repeating-linear-gradient(
-    -45deg,
-    #16130f 0 8px,
-    #ffe14a 8px 16px
-  );
+.pop-ink,
+.pop-red,
+.pop-yellow {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px #000;
+  text-shadow: 3px 3px 0 #000;
 }
 
-.halftone {
-  background-image: radial-gradient(rgb(22 19 15 / 0.16) 0.85px, transparent 0.95px);
-  background-size: 8px 8px;
+@media (min-width: 640px) {
+  .pop-ink,
+  .pop-red,
+  .pop-yellow {
+    -webkit-text-stroke: 4px #000;
+    text-shadow: 5px 5px 0 #000;
+  }
+}
+
+.pop-ink {
+  color: #fffef8;
+}
+
+.pop-red {
+  color: #ff3333;
+}
+
+.pop-yellow {
+  color: #ffd400;
+}
+
+.hero-in {
+  animation: hero-in 0.7s cubic-bezier(0.16, 1.2, 0.3, 1) both;
+}
+
+.bob {
+  animation: bob 3.8s ease-in-out infinite;
+}
+
+.spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+.toast-pop {
+  animation: toast-pop 0.45s cubic-bezier(0.16, 1.2, 0.3, 1) both;
 }
 
 .marquee {
@@ -62,12 +109,57 @@
 }
 
 .marquee-track {
-  animation: marquee 32s linear infinite;
+  animation: marquee 28s linear infinite;
 }
 
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;
+}
+
+.spray-cursor {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath fill='%233B5BFB' stroke='%23000' stroke-width='2' d='M9 24c-2.2 2.4-5 2.6-6.2 1.2S2.2 21 4 18.6L14 7.2l7.2 6.4L9 24z'/%3E%3Crect x='16' y='4' width='8' height='6' rx='1' fill='%23FFD400' stroke='%23000' stroke-width='2' transform='rotate(32 20 7)'/%3E%3C/svg%3E")
+      4 26,
+    crosshair;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: rotate(3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1deg) translateY(-8px);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes toast-pop {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes marquee {
@@ -80,11 +172,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .bob,
+  .spin-slow,
+  .toast-pop,
   .marquee-track {
     animation: none;
+  }
+
+  .bob {
+    transform: rotate(3deg);
   }
 }
 
 section[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 5.75rem;
 }

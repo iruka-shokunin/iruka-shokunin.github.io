@@ -127,25 +127,33 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contact" data-section="contact" className="px-4 py-16 sm:py-20">
+    <section id="contact" data-section="contact" className="overflow-hidden px-4 py-16 sm:py-20">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.1fr)]">
         <div>
-          <p className="text-xs font-black tracking-[0.2em] text-magenta">{t.contactKicker}</p>
-          <h2 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">{t.contactTitle}</h2>
-          <p className="mt-4 leading-relaxed">{t.contactLead}</p>
+          <p className="font-grotesk text-5xl leading-none font-bold text-magenta sm:text-6xl">{t.contactKicker}</p>
+          <h2 className="mt-1 font-display text-4xl leading-none sm:text-6xl">
+            <span className="pop-ink">{t.contactTitle}</span>
+          </h2>
+          <p className="relative mt-5 inline-block max-w-full -rotate-2 rounded-[1.6rem] border-4 border-black bg-yellow px-4 py-3 font-display text-2xl shadow-[6px_6px_0_#000] sm:text-3xl">
+            {t.speech}
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-2 left-8 size-4 rotate-45 border-r-4 border-b-4 border-black bg-yellow"
+            />
+          </p>
+          <p className="mt-6 leading-relaxed font-medium">{t.contactLead}</p>
           <p className="mt-3 text-sm font-bold">{t.contactPrivacy}</p>
         </div>
         <form
           noValidate
           onSubmit={onSubmit}
-          className="relative border-[3px] border-ink bg-cream p-4 shadow-[8px_8px_0_#16130f] sm:p-6"
+          className="relative rounded-3xl border-4 border-black bg-white p-4 shadow-[8px_8px_0_#000] sm:p-6"
         >
-          <div className="caution absolute top-0 right-0 left-0 h-2" aria-hidden="true" />
           {!configured ? (
             <div
               data-testid="contact-unconfigured"
               role="status"
-              className="mt-3 border-[3px] border-ink bg-yellow p-3"
+              className="rounded-2xl border-4 border-black bg-yellow p-3 shadow-[4px_4px_0_#000]"
             >
               <p className="font-black">{t.unconfiguredTitle}</p>
               <p className="mt-1 text-sm leading-relaxed">{t.unconfiguredBody}</p>
@@ -245,7 +253,7 @@ export function ContactForm() {
                   addFiles(event.dataTransfer.files);
                 }}
                 className={cn(
-                  "mt-2 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 border-[3px] border-dashed border-ink bg-paper px-3 py-4 text-center text-sm font-black",
+                  "mt-2 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-4 border-dashed border-black bg-paper px-3 py-4 text-center text-sm font-black",
                   dragOver && "bg-yellow",
                 )}
               >
@@ -271,10 +279,12 @@ export function ContactForm() {
               {files.length > 0 ? (
                 <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {files.map((item) => (
-                    <li key={item.id} className="border-[3px] border-ink bg-paper p-2">
+                    <li key={item.id} className="relative -rotate-2 rounded-sm border-4 border-black bg-white p-2 pb-3 shadow-[4px_4px_0_#000]">
+                      <span aria-hidden="true" className="absolute -top-2 left-3 h-4 w-10 -rotate-3 bg-yellow/90" />
                       <img
                         src={item.url}
                         alt={item.file.name}
+                        loading="lazy"
                         className="aspect-square w-full object-cover"
                       />
                       <p className="mt-1 truncate text-xs font-bold">{item.file.name}</p>
@@ -304,6 +314,7 @@ export function ContactForm() {
           <StatusPanel status={status} />
         </form>
       </div>
+      <Toast status={status} />
     </section>
   );
 }
@@ -344,17 +355,26 @@ function StatusPanel({ status }: { status: Status }) {
       ? status.detail
       : null;
   const tone =
-    status.kind === "sent"
-      ? "bg-cyan"
-      : status.kind === "error"
-        ? "bg-magenta text-cream"
-        : "bg-yellow";
+    status.kind === "error" ? "bg-magenta text-white" : "bg-yellow";
   const text =
     status.kind === "sent" ? t.success : status.kind === "error" ? t.error : t.notSent;
   return (
-    <div data-testid="contact-status" role="status" className={cn("mt-4 border-[3px] border-ink p-3", tone)}>
+    <div data-testid="contact-status" role="status" className={cn("mt-4 rounded-2xl border-4 border-black p-3 shadow-[4px_4px_0_#000]", tone)}>
       <p className="font-black">{text}</p>
       {errorDetail ? <p className="mt-1 text-sm">{errorDetail}</p> : null}
+    </div>
+  );
+}
+
+function Toast({ status }: { status: Status }) {
+  const { t } = useLang();
+  if (status.kind !== "sent" && status.kind !== "unconfigured" && status.kind !== "error") return null;
+  const text = status.kind === "sent" ? t.success : status.kind === "error" ? t.error : t.notSent;
+  return (
+    <div className="toast-pop pointer-events-none fixed inset-x-0 bottom-20 z-[80] flex justify-center px-4">
+      <p className="max-w-md rounded-full border-4 border-black bg-yellow px-4 py-2 text-center text-sm font-black shadow-[6px_6px_0_#000]">
+        {text}
+      </p>
     </div>
   );
 }

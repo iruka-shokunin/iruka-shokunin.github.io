@@ -19,6 +19,8 @@ const MOOD = {
   sns: "point",
 } as const;
 
+const TILT = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-3", "rotate-2"] as const;
+
 export function Works() {
   const { lang, t } = useLang();
   const [filter, setFilter] = useState<Filter>("all");
@@ -45,12 +47,24 @@ export function Works() {
     return () => window.removeEventListener("keydown", onKey);
   }, [active]);
 
+  function openNext() {
+    if (!active) return;
+    const list = visible.some((work) => work.id === active.id) ? visible : works;
+    const index = list.findIndex((work) => work.id === active.id);
+    const next = list[(index + 1) % list.length];
+    if (!next) return;
+    setActiveId(next.id);
+    setSlide(0);
+  }
+
   return (
     <section id="works" data-section="works" className="relative overflow-hidden px-4 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <p className="text-xs font-black tracking-[0.2em] text-magenta">{t.worksKicker}</p>
-        <h2 className="mt-2 font-display text-4xl leading-none sm:text-6xl">{t.worksTitle}</h2>
-        <p className="mt-4 max-w-2xl leading-relaxed">
+        <p className="font-grotesk text-5xl leading-none font-bold text-magenta sm:text-6xl">{t.worksKicker}</p>
+        <h2 className="mt-1 font-display text-4xl leading-none sm:text-6xl">
+          <span className="pop-ink">{t.worksTitle}</span>
+        </h2>
+        <p className="mt-4 max-w-2xl leading-relaxed font-medium">
           {t.worksLead}{" "}
           <a
             href={LINE_AUTHOR_URL}
@@ -69,8 +83,8 @@ export function Works() {
               aria-pressed={filter === key}
               onClick={() => setFilter(key)}
               className={cn(
-                "min-h-11 border-[3px] border-ink px-3 text-sm font-black",
-                filter === key ? "bg-ink text-yellow" : "bg-cream",
+                "min-h-11 rounded-full border-4 border-black px-3 text-sm font-black shadow-[4px_4px_0_#000]",
+                filter === key ? "bg-yellow" : "bg-white",
               )}
             >
               {t.filters[key]}
@@ -78,13 +92,14 @@ export function Works() {
           ))}
         </div>
         {visible.length === 0 ? (
-          <p className="mt-8 border-[3px] border-dashed border-ink p-6 font-black">{t.worksEmpty}</p>
+          <p className="mt-8 rounded-2xl border-4 border-dashed border-black p-6 font-black">{t.worksEmpty}</p>
         ) : (
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((work) => (
+          <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((work, index) => (
               <li key={work.id}>
                 <WorkCard
                   work={work}
+                  tilt={TILT[index % TILT.length] ?? "-rotate-1"}
                   title={lang === "ja" ? work.titleJa : work.titleEn}
                   summary={lang === "ja" ? work.summaryJa : work.summaryEn}
                   badge={lang === "ja" ? work.badgeJa : work.badgeEn}
@@ -106,23 +121,20 @@ export function Works() {
           if (!open) setActiveId(null);
         }}
       >
-        <DialogContent closeLabel={t.close}>
+        <DialogContent closeLabel={t.close} className="bg-white text-black">
           {active && current ? (
             <div>
-              <p className="text-xs font-black tracking-widest text-magenta">
+              <p className="inline-block rounded-full border-[3px] border-black bg-magenta px-2 py-0.5 text-xs font-black text-white">
                 {t.filters[active.category]}
               </p>
               <DialogTitle>{lang === "ja" ? active.titleJa : active.titleEn}</DialogTitle>
-              <DialogDescription>
+              <DialogDescription className="text-black/80">
                 {lang === "ja" ? active.summaryJa : active.summaryEn}
               </DialogDescription>
-              <div className="mt-4 border-[3px] border-ink bg-cream">
-                <div className={cn("relative h-40 overflow-hidden", posterClass(active.accent))}>
-                  <Mascot
-                    mood={MOOD[active.category]}
-                    className="absolute -bottom-6 right-2 h-44"
-                  />
-                  <p className="absolute top-3 left-3 -rotate-3 border-[3px] border-ink bg-cream px-2 py-1 text-xs font-black">
+              <div className="mt-4 rounded-2xl border-4 border-black bg-white shadow-[6px_6px_0_#000]">
+                <div className="relative h-44 overflow-hidden rounded-t-xl border-b-4 border-black bg-yellow">
+                  <Mascot mood={MOOD[active.category]} className="h-full w-full" />
+                  <p className="absolute top-3 left-3 -rotate-3 rounded-full border-[3px] border-black bg-white px-2 py-1 text-xs font-black">
                     {lang === "ja" ? active.badgeJa : active.badgeEn}
                   </p>
                 </div>
@@ -154,9 +166,7 @@ export function Works() {
                     variant="outline"
                     aria-label={t.next}
                     disabled={slideIndex === active.slides.length - 1}
-                    onClick={() =>
-                      setSlide((index) => Math.min(active.slides.length - 1, index + 1))
-                    }
+                    onClick={() => setSlide((index) => Math.min(active.slides.length - 1, index + 1))}
                   >
                     <ChevronRight aria-hidden="true" />
                   </Button>
@@ -168,7 +178,10 @@ export function Works() {
                       type="button"
                       aria-label={`${index + 1} / ${active.slides.length}`}
                       aria-current={index === slideIndex}
-                      className={cn("size-3 border-2 border-ink", index === slideIndex ? "bg-magenta" : "bg-cream")}
+                      className={cn(
+                        "size-3 rounded-full border-2 border-black",
+                        index === slideIndex ? "bg-magenta" : "bg-white",
+                      )}
                       onClick={() => setSlide(index)}
                     />
                   ))}
@@ -177,7 +190,7 @@ export function Works() {
               {active.links.length > 0 ? (
                 <div className="mt-4 flex flex-wrap gap-2">
                   {active.links.map((link) => (
-                    <Button key={link.href} asChild variant="ink">
+                    <Button key={link.href} asChild>
                       <a href={link.href} target="_blank" rel="noopener noreferrer">
                         {lang === "ja" ? link.labelJa : link.labelEn}
                         <ExternalLink aria-hidden="true" className="size-4" />
@@ -186,10 +199,13 @@ export function Works() {
                   ))}
                 </div>
               ) : (
-                <p className="mt-4 border-[3px] border-ink bg-yellow px-3 py-2 font-black">
+                <p className="mt-4 inline-block rounded-full border-4 border-black bg-yellow px-3 py-2 font-black">
                   {lang === "ja" ? active.badgeJa : active.badgeEn}
                 </p>
               )}
+              <Button className="mt-4 w-full" onClick={openNext}>
+                {t.nextWork}
+              </Button>
             </div>
           ) : null}
         </DialogContent>
@@ -200,6 +216,7 @@ export function Works() {
 
 function WorkCard({
   work,
+  tilt,
   title,
   summary,
   badge,
@@ -207,6 +224,7 @@ function WorkCard({
   onOpen,
 }: {
   work: Work;
+  tilt: string;
   title: string;
   summary: string;
   badge: string;
@@ -215,12 +233,18 @@ function WorkCard({
 }) {
   const { lang } = useLang();
   return (
-    <article className="flex h-full flex-col border-[3px] border-ink bg-cream shadow-[6px_6px_0_#16130f]">
-      <div className={cn("relative h-36 overflow-hidden border-b-[3px] border-ink", posterClass(work.accent))}>
-        <Mascot mood={MOOD[work.category]} className="absolute -bottom-8 right-1 h-40" />
-        <span className="absolute top-3 left-3 -rotate-3 border-[3px] border-ink bg-cream px-2 py-1 text-xs font-black">
+    <article
+      className={cn(
+        "flex h-full flex-col rounded-3xl border-4 border-black bg-white shadow-[8px_8px_0_#000] transition-[transform,box-shadow] hover:translate-x-0 hover:translate-y-0 hover:rotate-0 hover:shadow-[10px_10px_0_#000]",
+        tilt,
+      )}
+    >
+      <div className="relative h-40 overflow-hidden rounded-t-[1.2rem] border-b-4 border-black bg-yellow">
+        <Mascot mood={MOOD[work.category]} className="h-full w-full" />
+        <span className="absolute top-3 left-3 -rotate-3 rounded-full border-[3px] border-black bg-magenta px-2 py-1 text-xs font-black text-white">
           {badge}
         </span>
+        <span aria-hidden="true" className="absolute -top-1 right-5 h-5 w-12 rotate-6 bg-yellow/90" />
       </div>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="text-lg font-black leading-snug">{title}</h3>
@@ -240,11 +264,4 @@ function WorkCard({
       </div>
     </article>
   );
-}
-
-function posterClass(accent: Work["accent"]) {
-  if (accent === "magenta") return "bg-magenta";
-  if (accent === "cyan") return "bg-ink";
-  if (accent === "orange") return "bg-orange";
-  return "bg-yellow";
 }
