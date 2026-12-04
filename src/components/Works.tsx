@@ -133,7 +133,15 @@ export function Works() {
               </DialogDescription>
               <div className="mt-4 rounded-2xl border-4 border-black bg-white shadow-[6px_6px_0_#000]">
                 <div className="relative h-44 overflow-hidden rounded-t-xl border-b-4 border-black bg-yellow">
-                  <Mascot mood={MOOD[active.category]} className="h-full w-full" />
+                  {active.image ? (
+                    <img
+                      src={active.image}
+                      alt={active.imageAlt ?? ""}
+                      className="h-full w-full object-contain p-3"
+                    />
+                  ) : (
+                    <Mascot mood={MOOD[active.category]} className="h-full w-full" />
+                  )}
                   <p className="absolute top-3 left-3 -rotate-3 rounded-full border-[3px] border-black bg-white px-2 py-1 text-xs font-black">
                     {lang === "ja" ? active.badgeJa : active.badgeEn}
                   </p>
@@ -240,7 +248,11 @@ function WorkCard({
       )}
     >
       <div className="relative h-40 overflow-hidden rounded-t-[1.2rem] border-b-4 border-black bg-yellow">
-        <Mascot mood={MOOD[work.category]} className="h-full w-full" />
+        {work.image ? (
+          <img src={work.image} alt={work.imageAlt ?? ""} className="h-full w-full object-contain p-2" />
+        ) : (
+          <Mascot mood={MOOD[work.category]} className="h-full w-full" />
+        )}
         <span className="absolute top-3 left-3 -rotate-3 rounded-full border-[3px] border-black bg-magenta px-2 py-1 text-xs font-black text-white">
           {badge}
         </span>

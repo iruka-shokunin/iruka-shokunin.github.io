@@ -27,6 +27,8 @@ export type Work = {
   accent: "yellow" | "magenta" | "cyan" | "orange";
   links: WorkLink[];
   pending: boolean;
+  image?: string;
+  imageAlt?: string;
   slides: WorkSlide[];
 };
 
@@ -50,6 +52,8 @@ function stampWork(set: StickerSet, index: number): Work {
       ? [{ href, labelJa: "LINE STOREで見る", labelEn: "View on LINE STORE" }]
       : [],
     pending: href === null,
+    image: set.image,
+    imageAlt: set.imageAlt,
     slides: [
       {
         titleJa: set.titleJa,

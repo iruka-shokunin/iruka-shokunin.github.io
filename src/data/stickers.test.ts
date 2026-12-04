@@ -19,6 +19,18 @@ describe("LINE sticker links", () => {
     );
     expect(liveStoreUrl(nagoya!)).toBeNull();
     expect(LINE_AUTHOR_URL).toBe("https://store.line.me/stickershop/author/6546799/ja");
+    expect(stickerSets.map((set) => set.image)).toEqual([
+      "/stamps/hello.png",
+      "/stamps/hakata.png",
+      "/stamps/tohoku.png",
+      "/stamps/nagoya.png",
+      "/stamps/dolphin-ryokai.png",
+      "/stamps/sc-yoshi.png",
+    ]);
+    expect(works.filter((work) => work.category === "stamp").map((work) => work.image)).toEqual(
+      stickerSets.map((set) => set.image),
+    );
+    expect(works.filter((work) => work.category !== "stamp").every((work) => work.image === undefined)).toBe(true);
   });
 
   it("keeps Nagoya out of the anchors and uses the live work links", () => {

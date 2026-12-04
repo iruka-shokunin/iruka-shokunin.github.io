@@ -25,6 +25,8 @@ export const LINE_AUTHOR_NAME = "Safety firstTCD";
 
 export type StickerSet = {
   id: string;
+  image: string;
+  imageAlt: string;
   titleJa: string;
   titleEn: string;
   summaryJa: string;
@@ -41,6 +43,8 @@ export type StickerSet = {
 export const stickerSets: StickerSet[] = [
   {
     id: "hello",
+    image: "/stamps/hello.png",
+    imageAlt: "ご安全に！",
     titleJa: "通信工事イルカ あいさつ編",
     titleEn: "Telecom Dolphin: Greetings",
     summaryJa:
@@ -59,6 +63,8 @@ export const stickerSets: StickerSet[] = [
   },
   {
     id: "hakata",
+    image: "/stamps/hakata.png",
+    imageAlt: "よかよー！",
     titleJa: "通信工事イルカ 博多弁編",
     titleEn: "Telecom Dolphin: Hakata dialect",
     summaryJa: "ヘルメット姿の通信工事イルカが、福岡・博多弁で日常会話をします。",
@@ -75,6 +81,8 @@ export const stickerSets: StickerSet[] = [
   },
   {
     id: "tohoku",
+    image: "/stamps/tohoku.png",
+    imageAlt: "んだ！",
     titleJa: "通信工事イルカ 東北弁編",
     titleEn: "Telecom Dolphin: Tohoku dialect",
     summaryJa: "ヘルメット姿の通信工事イルカが、東北弁で日常会話をします。",
@@ -91,6 +99,8 @@ export const stickerSets: StickerSet[] = [
   },
   {
     id: "nagoya",
+    image: "/stamps/nagoya.png",
+    imageAlt: "ええがね！",
     titleJa: "通信工事イルカ 名古屋弁編",
     titleEn: "Telecom Dolphin: Nagoya dialect",
     summaryJa: "審査中・近日公開。ストアのリンクは、公開されてから付けます。",
@@ -107,6 +117,8 @@ export const stickerSets: StickerSet[] = [
   },
   {
     id: "dolphin",
+    image: "/stamps/dolphin-ryokai.png",
+    imageAlt: "了解です！",
     titleJa: "Telecom Construction Dolphin",
     titleEn: "Telecom Construction Dolphin",
     summaryJa:
@@ -125,6 +137,8 @@ export const stickerSets: StickerSet[] = [
   },
   {
     id: "sc",
+    image: "/stamps/sc-yoshi.png",
+    imageAlt: "指差呼称ヨシ！",
     titleJa: "Telecom Construction Dolphin SC Edition",
     titleEn: "Telecom Construction Dolphin SC Edition",
     summaryJa:

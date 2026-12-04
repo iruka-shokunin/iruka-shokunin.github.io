@@ -203,6 +203,46 @@
   animation: quiz-confetti 0.9s ease-in forwards;
 }
 
+.xmas-lights {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem 0.35rem;
+  background: #f4f4ee;
+  border-bottom: 4px solid #000;
+  pointer-events: none;
+}
+
+.xmas-lights span {
+  width: 0.7rem;
+  height: 0.85rem;
+  border: 2px solid #000;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.xmas-snow {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.xmas-snow span {
+  position: absolute;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #000;
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translateY(70vh);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
   .bob,
@@ -210,7 +250,8 @@
   .toast-pop,
   .marquee-track,
   .quiz-reveal,
-  .quiz-confetti {
+  .quiz-confetti,
+  .xmas-snow span {
     animation: none;
   }
 

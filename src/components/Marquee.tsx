@@ -16,6 +16,9 @@ export function Marquee() {
             >
               {item}
               <span aria-hidden="true">★</span>
+              <span aria-hidden="true" className="text-white">
+                ❄
+              </span>
             </span>
           ))}
         </div>

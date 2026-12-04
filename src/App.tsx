@@ -3,6 +3,7 @@ import { About } from "./components/About.tsx";
 import { BackToTop } from "./components/BackToTop.tsx";
 import { ContactForm } from "./components/ContactForm.tsx";
 import { Footer } from "./components/Footer.tsx";
+import { ChristmasLights, ChristmasSnow } from "./components/Christmas.tsx";
 import { Header } from "./components/Header.tsx";
 import { Hero } from "./components/Hero.tsx";
 import { LineStamps } from "./components/LineStamps.tsx";
@@ -22,6 +23,8 @@ function Shell() {
   return (
     <ViewCounter>
       <Header />
+      <ChristmasLights />
+      <ChristmasSnow />
       <main id="content">
         <Hero />
         <Marquee />
