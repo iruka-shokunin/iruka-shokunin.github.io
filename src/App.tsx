@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { About } from "./components/About.tsx";
+import { AiTools } from "./components/AiTools.tsx";
 import { BackToTop } from "./components/BackToTop.tsx";
 import { ContactForm } from "./components/ContactForm.tsx";
 import { Footer } from "./components/Footer.tsx";
@@ -31,6 +32,7 @@ function Shell() {
         <Works />
         <LineStamps />
         <About />
+        <AiTools />
         <Shops />
         <ContactForm />
       </main>
