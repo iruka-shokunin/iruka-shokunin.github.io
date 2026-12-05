@@ -10,6 +10,8 @@ describe("christmas switch", () => {
     expect(CHRISTMAS).toBe(true);
     expect(copy.ja.xmasBanner).toBe("メリークリスマス");
     expect(copy.en.xmasBanner).toBe("Merry Christmas");
+    expect(copy.ja.xmasMascot).toBe("サンタ帽をかぶったイルカ");
+    expect(copy.en.xmasMascot).toBe("Dolphin wearing a Santa hat");
     const lights = renderToStaticMarkup(createElement(ChristmasLights));
     const snow = renderToStaticMarkup(createElement(ChristmasSnow));
     expect(lights).toContain("xmas-lights");

@@ -49,12 +49,12 @@ export function Hero() {
             </Button>
           </div>
         </div>
-        <div className={`relative mx-auto w-full max-w-[20rem] px-2 sm:max-w-[24rem] ${CHRISTMAS ? "pt-12 pb-8" : "py-6"}`}>
+        <div className="relative mx-auto w-full max-w-[20rem] px-2 py-6 sm:max-w-[24rem]">
           <div className="bob relative">
             <div className={`overflow-hidden rounded-[1.6rem] border-4 border-black bg-yellow shadow-[8px_8px_0_#000] ${CHRISTMAS ? "xmas-frame" : ""}`}>
               <img
-                src="/iruka-hero.webp"
-                alt={t.mascot}
+                src={CHRISTMAS ? "/iruka-santa.webp" : "/iruka-hero.webp"}
+                alt={CHRISTMAS ? t.xmasMascot : t.mascot}
                 width={800}
                 height={800}
                 decoding="async"
@@ -64,7 +64,7 @@ export function Hero() {
             </div>
             <span
               aria-hidden="true"
-              className="absolute -top-3 left-6 h-7 w-20 -rotate-6 border border-black/30 bg-yellow/85"
+              className={`absolute h-7 w-20 border border-black/30 bg-yellow/85 ${CHRISTMAS ? "bottom-5 left-16 -rotate-3" : "-top-3 left-6 -rotate-6"}`}
             />
             <span
               aria-hidden="true"
@@ -78,7 +78,7 @@ export function Hero() {
             >
               EST. 2003
             </button>
-            <span className="absolute -top-5 -right-3 grid size-24 place-items-center">
+            <span className={`absolute grid size-24 place-items-center ${CHRISTMAS ? "bottom-0 -right-2 sm:-right-8" : "-top-5 -right-3"}`}>
               <svg viewBox="0 0 100 100" className="absolute inset-0 drop-shadow-[3px_3px_0_#000]" aria-hidden="true">
                 <polygon
                   points="50,2 61,35 98,35 68,57 79,94 50,72 21,94 32,57 2,35 39,35"

@@ -82,32 +82,15 @@ export function ChristmasMascotDecor() {
   if (!CHRISTMAS) return null;
   return (
     <>
-      <SantaHat />
       <Tree />
       <Gifts />
     </>
   );
 }
 
-function SantaHat() {
-  return (
-    <svg viewBox="0 0 140 110" aria-hidden="true" className="xmas-hat pointer-events-none absolute -top-9 left-[30%] z-20 w-[40%] drop-shadow-[3px_3px_0_#000]">
-      <path
-        d="M34 78 C28 48 46 22 78 16 C96 28 108 46 104 78 Z"
-        fill="#FF3333"
-        stroke="#000"
-        strokeWidth="5"
-        strokeLinejoin="round"
-      />
-      <ellipse cx="70" cy="82" rx="48" ry="16" fill="#fffef8" stroke="#000" strokeWidth="5" />
-      <circle cx="104" cy="22" r="14" fill="#fffef8" stroke="#000" strokeWidth="5" />
-    </svg>
-  );
-}
-
 function Tree() {
   return (
-    <svg viewBox="0 0 80 100" aria-hidden="true" className="xmas-tree pointer-events-none absolute top-6 -left-1 z-20 w-12 drop-shadow-[3px_3px_0_#000] sm:-left-6 sm:w-16">
+    <svg viewBox="0 0 80 100" aria-hidden="true" className="xmas-tree pointer-events-none absolute -top-1 -left-3 z-20 w-10 drop-shadow-[3px_3px_0_#000] sm:-left-8 sm:w-14">
       <polygon points="40,4 70,38 10,38" fill="#1F8A3B" stroke="#000" strokeWidth="4" strokeLinejoin="round" />
       <polygon points="40,26 76,64 4,64" fill="#187233" stroke="#000" strokeWidth="4" strokeLinejoin="round" />
       <polygon points="40,50 80,90 0,90" fill="#1F8A3B" stroke="#000" strokeWidth="4" strokeLinejoin="round" />
@@ -122,7 +105,7 @@ function Tree() {
 
 function Gifts() {
   return (
-    <svg viewBox="0 0 90 70" aria-hidden="true" className="xmas-gifts pointer-events-none absolute -right-1 bottom-1 z-20 w-12 drop-shadow-[3px_3px_0_#000] sm:-right-16 sm:bottom-8 sm:w-20">
+    <svg viewBox="0 0 90 70" aria-hidden="true" className="xmas-gifts pointer-events-none absolute right-16 -bottom-1 z-20 w-11 drop-shadow-[3px_3px_0_#000] sm:right-24 sm:w-16">
       <rect x="4" y="24" width="36" height="30" rx="3" fill="#FF3333" stroke="#000" strokeWidth="4" />
       <rect x="18" y="24" width="8" height="30" fill="#FFD400" stroke="#000" strokeWidth="3" />
       <rect x="4" y="34" width="36" height="8" fill="#FFD400" stroke="#000" strokeWidth="3" />
