@@ -1,3 +1,4 @@
+import { CHRISTMAS } from "../christmas.ts";
 import { useLang } from "../lang.tsx";
 
 export function Marquee() {
@@ -16,9 +17,11 @@ export function Marquee() {
             >
               {item}
               <span aria-hidden="true">★</span>
-              <span aria-hidden="true" className="text-white">
-                ❄
-              </span>
+              {CHRISTMAS ? (
+                <span aria-hidden="true" className="text-white">
+                  ❄
+                </span>
+              ) : null}
             </span>
           ))}
         </div>

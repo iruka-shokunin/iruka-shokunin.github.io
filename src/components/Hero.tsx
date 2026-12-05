@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { CHRISTMAS } from "../christmas.ts";
 import { useLang } from "../lang.tsx";
+import { ChristmasBanner, ChristmasMascotDecor } from "./Christmas.tsx";
 import { Button } from "./ui/button.tsx";
 import { DrawingCanvas } from "./DrawingCanvas.tsx";
 import { useSecretTap } from "./ViewCounter.tsx";
@@ -28,6 +30,7 @@ export function Hero() {
           <p className="inline-block max-w-full -rotate-2 rounded-full border-4 border-black bg-white px-3 py-1 text-xs font-black shadow-[4px_4px_0_#000] sm:text-sm">
             {t.heroKicker}
           </p>
+          <ChristmasBanner />
           <h1 className="hero-in mt-5 font-display text-[clamp(1.9rem,8.6vw,4.8rem)] leading-[1.28]">
             <span className="block">
               <span className="pop-red inline-block -rotate-1">{t.heroMottoBefore}</span>
@@ -46,9 +49,9 @@ export function Hero() {
             </Button>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[20rem] px-2 py-6 sm:max-w-[24rem]">
+        <div className={`relative mx-auto w-full max-w-[20rem] px-2 sm:max-w-[24rem] ${CHRISTMAS ? "pt-12 pb-8" : "py-6"}`}>
           <div className="bob relative">
-            <div className="overflow-hidden rounded-[1.6rem] border-4 border-black bg-yellow shadow-[8px_8px_0_#000]">
+            <div className={`overflow-hidden rounded-[1.6rem] border-4 border-black bg-yellow shadow-[8px_8px_0_#000] ${CHRISTMAS ? "xmas-frame" : ""}`}>
               <img
                 src="/iruka-hero.webp"
                 alt={t.mascot}
@@ -87,6 +90,7 @@ export function Hero() {
               </svg>
               <span className="relative px-2 text-center font-display text-[11px] leading-tight text-white">通信工事</span>
             </span>
+            <ChristmasMascotDecor />
           </div>
         </div>
       </div>

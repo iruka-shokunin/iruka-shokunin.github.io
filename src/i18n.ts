@@ -9,6 +9,7 @@ export const copy = {
     menuOpen: "メニューを開く",
     menuClose: "メニューを閉じる",
     heroKicker: "通信工事歴 22年+　／　2003年9月から",
+    xmasBanner: "メリークリスマス",
     heroLead:
       "NTTグループの通信線路工事を、2003年9月から続けています。光回線を含む経験は22年以上。現場は日本各地です。",
     heroMore:
@@ -158,6 +159,7 @@ export const copy = {
     menuOpen: "Open menu",
     menuClose: "Close menu",
     heroKicker: "22+ years on telecom lines  /  since September 2003",
+    xmasBanner: "Merry Christmas",
     heroLead:
       "Telecom line work for the NTT group since September 2003, including fiber. More than 22 years, on job sites across Japan.",
     heroMore:

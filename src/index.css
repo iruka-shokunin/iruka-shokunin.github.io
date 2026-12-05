@@ -204,21 +204,38 @@
 }
 
 .xmas-lights {
+  position: relative;
   display: flex;
+  align-items: flex-end;
   justify-content: space-evenly;
-  gap: 0.35rem;
-  padding: 0.2rem 0.6rem 0.35rem;
-  background: #f4f4ee;
+  gap: 0.25rem;
+  padding: 0.35rem 0.45rem 0.45rem;
+  background: #14532d;
   border-bottom: 4px solid #000;
   pointer-events: none;
 }
 
-.xmas-lights span {
-  width: 0.7rem;
-  height: 0.85rem;
+.xmas-lights::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  right: 0.6rem;
+  left: 0.6rem;
+  height: 4px;
+  border-radius: 999px;
+  background: #052e16;
+}
+
+.xmas-bulb {
+  position: relative;
+  z-index: 1;
+  width: 0.85rem;
+  height: 1.05rem;
   border: 2px solid #000;
   border-radius: 999px;
   box-shadow: 2px 2px 0 #000;
+  transform-origin: top center;
+  animation: xmas-twinkle 1.15s ease-in-out infinite;
 }
 
 .xmas-snow {
@@ -233,13 +250,83 @@
   position: absolute;
   border-radius: 999px;
   background: #fff;
-  border: 1px solid #000;
+  border: 2px solid #000;
+  box-shadow: 0 0 0 1px #fff;
   animation: snow-fall linear infinite;
+}
+
+html.xmas body {
+  background-image:
+    radial-gradient(circle, rgba(255, 51, 51, 0.18) 0 1.6px, transparent 2px),
+    radial-gradient(circle, rgba(31, 138, 59, 0.16) 0 1.6px, transparent 2px);
+  background-size: 34px 34px, 46px 46px;
+  background-position: 0 0, 18px 22px;
+}
+
+html.xmas section[data-section] {
+  position: relative;
+}
+
+html.xmas section[data-section]::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff3333 0 12px,
+    #fffef8 12px 18px,
+    #1f8a3b 18px 30px,
+    #fffef8 30px 36px
+  );
+  border-bottom: 3px solid #000;
+}
+
+html.xmas section[data-section]:not([data-section="hero"]):not([data-section="stickers"]):not([data-section="ai"])::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 1.15rem;
+  right: 0.85rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  pointer-events: none;
+  border: 3px solid #000;
+  border-radius: 999px;
+  background: #ffd400;
+  box-shadow:
+    -18px 0 0 0 #ff3333,
+    -18px 0 0 3px #000,
+    -36px 0 0 0 #1f8a3b,
+    -36px 0 0 3px #000;
+}
+
+html.xmas .xmas-frame {
+  box-shadow:
+    8px 8px 0 #000,
+    0 0 0 6px #fffef8,
+    0 0 0 10px #1f8a3b;
 }
 
 @keyframes snow-fall {
   to {
-    transform: translateY(70vh);
+    transform: translateY(75vh) rotate(20deg);
+  }
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.55;
+    filter: brightness(1.35);
   }
 }
 
@@ -251,8 +338,13 @@
   .marquee-track,
   .quiz-reveal,
   .quiz-confetti,
-  .xmas-snow span {
+  .xmas-snow span,
+  .xmas-bulb {
     animation: none;
+  }
+
+  .xmas-bulb {
+    opacity: 1;
   }
 
   .bob {
