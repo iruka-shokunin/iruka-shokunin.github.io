@@ -9,7 +9,9 @@ describe("anime teaser", () => {
   it("announces the safety anime without naming a company or an AI tool", () => {
     const html = renderToStaticMarkup(createElement(LangProvider, null, createElement(AnimeTeaser)));
     expect(html).toContain("次回予告");
-    expect(html).toContain("イルカ職人の安全啓発アニメ");
+    expect(html).toContain("whitespace-nowrap");
+    expect(html).toContain(">イルカ職人の</span>");
+    expect(html).toContain(">安全啓発アニメ</span>");
     expect(html).toContain("現場で本当にあった『ヒヤリ』を、イルカ職人がわかりやすく伝えます。");
     expect(html).toContain("近日公開");
     expect(html).toContain("今日もご安全に");

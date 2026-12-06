@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "../lang.tsx";
 
 export function AnimeTeaser() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
 
@@ -31,8 +31,13 @@ export function AnimeTeaser() {
             {t.teaserBadge}
           </p>
           <p className="mt-4 font-grotesk text-5xl leading-none font-bold text-magenta sm:text-6xl">{t.teaserLabel}</p>
-          <h2 className="mt-1 font-display text-4xl leading-tight sm:text-5xl">
-            <span className="pop-ink">{t.teaserTitle}</span>
+          <h2 className="mt-1 font-display text-[1.85rem] leading-[1.4] sm:text-5xl sm:leading-tight">
+            {t.teaserTitleLines.map((line, index) => (
+              <span key={line} className="pop-ink inline-block whitespace-nowrap">
+                {index > 0 && lang === "en" ? "\u00A0" : null}
+                {line}
+              </span>
+            ))}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed font-bold sm:text-lg">{t.teaserLead}</p>
           <p className="mt-5 inline-block max-w-full rotate-1 rounded-full border-4 border-black bg-yellow px-4 py-2 font-display text-2xl leading-none shadow-[4px_4px_0_#000] sm:text-3xl">
