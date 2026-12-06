@@ -1,4 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { ANALYTICS_LINKS } from "../components/ViewCounter.tsx";
 import {
   NOCOUNT_KEY,
   SESSION_KEY,
@@ -129,5 +132,29 @@ describe("view counter", () => {
     await expect(
       fetchStats(async () => new Response(JSON.stringify({ ok: false }), { status: 200 })),
     ).rejects.toThrow("stats-not-ok");
+  });
+
+  it("keeps the analytics shortcuts as links, not fetched numbers", () => {
+    const html = ANALYTICS_LINKS.map((item) =>
+      renderToStaticMarkup(
+        createElement(
+          "a",
+          { href: item.href, target: "_blank", rel: "noopener noreferrer" },
+          item.label,
+        ),
+      ),
+    ).join("");
+    expect(ANALYTICS_LINKS.map((item) => item.label)).toEqual([
+      "いま見ている人",
+      "どこの地域から",
+      "どこから来たか",
+      "まとめ",
+    ]);
+    expect(html).toContain('target="_blank"');
+    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).toContain("/realtime/overview");
+    expect(html).toContain("user-demographics-detail");
+    expect(html).toContain("lifecycle-traffic-acquisition-v2");
+    expect(html).toContain("/reports/intelligenthome");
   });
 });

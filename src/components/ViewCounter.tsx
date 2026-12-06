@@ -11,6 +11,25 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/dial
 
 const SecretTapContext = createContext<(() => void) | null>(null);
 
+export const ANALYTICS_LINKS = [
+  {
+    label: "いま見ている人",
+    href: "https://analytics.google.com/analytics/web/#/a418772321p567505110/realtime/overview",
+  },
+  {
+    label: "どこの地域から",
+    href: "https://analytics.google.com/analytics/web/#/a418772321p567505110/reports/explorer?ruid=user-demographics-detail,user,demographics&collectionId=user&r=user-demographics-detail",
+  },
+  {
+    label: "どこから来たか",
+    href: "https://analytics.google.com/analytics/web/#/a418772321p567505110/reports/explorer?ruid=lifecycle-traffic-acquisition-v2,business-objectives,generate-leads&collectionId=business-objectives&r=lifecycle-traffic-acquisition-v2",
+  },
+  {
+    label: "まとめ",
+    href: "https://analytics.google.com/analytics/web/#/a418772321p567505110/reports/intelligenthome",
+  },
+] as const;
+
 export function useSecretTap() {
   return useContext(SecretTapContext) ?? (() => {});
 }
@@ -106,6 +125,23 @@ export function ViewCounter({ children }: { children: ReactNode }) {
             />
             この端末は数えない
           </label>
+          <div className="mt-5">
+            <p className="font-black">アクセス解析</p>
+            <ul className="mt-2 grid grid-cols-2 gap-2">
+              {ANALYTICS_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-11 items-center justify-center rounded-2xl border-4 border-black bg-yellow px-2 text-center text-sm font-black leading-tight shadow-[4px_4px_0_#000]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </DialogContent>
       </Dialog>
     </SecretTapContext.Provider>
