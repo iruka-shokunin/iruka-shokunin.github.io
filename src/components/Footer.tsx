@@ -32,6 +32,18 @@ export function Footer() {
           ))}
         </ul>
         <p className="max-w-md text-sm text-white/80">{t.footerPrivacy}</p>
+        <p className="max-w-xl text-sm leading-relaxed text-white/80">
+          {t.analyticsBefore}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-yellow decoration-2 underline-offset-4"
+          >
+            {t.analyticsLink}
+          </a>
+          {t.analyticsAfter}
+        </p>
         <button
           type="button"
           data-testid="view-stats-trigger"

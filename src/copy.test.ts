@@ -14,6 +14,9 @@ describe("profile copy", () => {
     expect(JSON.stringify(contactConfig)).not.toMatch(/@/);
     expect(copy.ja.unconfiguredTitle).toBe("送信先が未設定です");
     expect(copy.ja.stats.yearsSuffix).toBe("年+");
+    expect(`${copy.ja.analyticsBefore}${copy.ja.analyticsLink}${copy.ja.analyticsAfter}`).toBe(
+      "このサイトでは、訪問者の傾向を知るためにGoogleアナリティクスを使っています（個人を特定する情報は集めません）。",
+    );
   });
 
   it("does not publish a phone number or a private email address", () => {
