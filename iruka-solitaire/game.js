@@ -1,7 +1,7 @@
 /* 通信イルカのパズル 其の参 〜ソリティア〜  UI + rendering (DOM cards, CSS animations) */
 (() => {
 'use strict';
-const { Game, generate, RANKS, SUITS, buildCards } = window.SolEngine; const LV = window.SOL_LEVELS, AREAS = window.SOL_AREAS;
+const { Game, generate, RANKS, SUITS, buildCards, STREAK_CARD, STREAK_WILD } = window.SolEngine; const LV = window.SOL_LEVELS, AREAS = window.SOL_AREAS;
 const $ = id => document.getElementById(id);
 const stampSrc = n => 'img/st/' + n + '.webp';
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -9,10 +9,20 @@ const wait = ms => new Promise(r => setTimeout(r, ms * SPD));
 
 // ---------------------------------------------------------------- save
 const SAVE_KEY = 'irukaSolitaire.v1';
-const DEF = () => ({ stars: {}, best: {}, sound: true, bgm: true, bgmVol: 0.6, vib: true, fast: false, inv: {}, got: {}, chest: 0, bestStreak: 0, clears: 0 });
-const VERSION = '1.0.1', IS_APP = location.protocol === 'file:';
+const DEF = () => ({ stars: {}, best: {}, sound: true, bgm: true, bgmVol: 0.6, vib: true, fast: false, inv: { wild: 5, undo: 5, plus5: 5 }, got: { wild: 1, undo: 1, plus5: 1 }, chest: 0, bestStreak: 0, clears: 0, v102: 1, welcome: 1, fails: {} });
+const VERSION = '1.0.2', IS_APP = location.protocol === 'file:';
 if (IS_APP) document.documentElement.classList.add('app');
-function loadSave() { try { const v = Object.assign(DEF(), JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); v.inv = v.inv || {}; v.got = v.got || {}; return v; } catch (e) { return DEF(); } }
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY); if (!raw) return DEF();
+    const j = JSON.parse(raw), v = Object.assign(DEF(), j); v.inv = v.inv || {}; v.got = v.got || {}; v.fails = v.fails || {};
+    if (!j.v102) { // 1.0.1 -> 1.0.2: easier game. all items open from stage 1, +3 of each (one time)
+      v.v102 = 1; v.welcome = 0; v.migGift = 1;
+      for (const k of ['wild', 'undo', 'plus5']) { v.inv[k] = (v.inv[k] | 0) + 3; v.got[k] = 1; }
+    }
+    return v;
+  } catch (e) { return DEF(); }
+}
 let SV = loadSave();
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SV)); } catch (e) {} }
 const unlocked = () => { let n = 1; while (SV.stars[n] && n < LV.length) n++; return n; };
@@ -155,9 +165,9 @@ $('tPlay').onclick = () => { SFX.tick(); show('map'); };
 
 // ---------------------------------------------------------------- boosters (earned only, never sold)
 const BOOST = {
-  wild: { n: 'ワイルド', u: 3, d: '山札の上にワイルドカードを置く。次はどの数字でもつながる' },
-  undo: { n: '1手戻す', u: 5, d: '直前の1手（カード・山札めくり）を取り消す' },
-  plus5: { n: '山札+5', u: 9, d: '山札にカードを5枚たす（つながりやすいカード入り）' },
+  wild: { n: 'ワイルド', u: 1, d: '山札の上にワイルドカードを置く。次はどの数字でもつながる' },
+  undo: { n: '1手戻す', u: 1, d: '直前の1手（カード・山札めくり）を取り消す' },
+  plus5: { n: '山札+5', u: 1, d: '山札にカードを5枚たす（つながりやすいカード入り）' },
 };
 const ICON = {
   wild: "<svg viewBox='0 0 32 32'><rect x='6' y='3' width='20' height='26' rx='4' fill='url(#gw)' stroke='#fff' stroke-width='2'/><defs><linearGradient id='gw' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ff6b9a'/><stop offset='.5' stop-color='#ffc928'/><stop offset='1' stop-color='#3fc4ff'/></linearGradient></defs><path d='M16 9l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z' fill='#fff'/></svg>",
@@ -210,6 +220,8 @@ function buildMap() {
   const av = new Image(); av.id = 'mapAvatar'; av.src = stampSrc('shinkochu'); av.alt = ''; const [ax, ay] = mapPos(cur - 1); av.style.left = ax + 'px'; av.style.top = ay + 'px'; inner.appendChild(av);
   $('starSum').textContent = starTotal();
   const nu = newUnlocks(cur); if (nu.length) { persist(); queueGift('新しいアイテム！', 'これから使えるよ。3個プレゼント！', nu); if ($('ovGift').hidden) showGift(); }
+  if (SV.migGift) { SV.migGift = 0; persist(); queueGift('やさしくなりました！', 'アップデートのおくりもの。アイテムを3個ずつプレゼント！山札も増えて、星も取りやすくなったよ', Object.keys(BOOST).map(k => [k, 3])); if ($('ovGift').hidden) showGift(); }
+  else if (SV.welcome) { SV.welcome = 0; persist(); queueGift('はじめのプレゼント！', 'アイテムを5個ずつ。つまったときに使ってね', Object.keys(BOOST).map(k => [k, 5])); if ($('ovGift').hidden) showGift(); }
   $('mSound').textContent = SV.sound ? '🔊' : '🔈';
   sc.scrollTop = clamp(ay - sc.clientHeight * 0.6, 0, MAP.H);
   jumpCheck();
@@ -223,13 +235,18 @@ $('mSound').onclick = () => { SV.sound = !SV.sound; SV.bgm = SV.sound; persist()
 // ---------------------------------------------------------------- stage start
 let LVN = 1;
 const kindLabel = L => L.kind === 'bigboss' ? '大ボス現場！' : L.kind === 'boss' ? 'ボス現場！' : L.kind === 'rest' ? 'ひと休み' : '';
+const firstLock = () => (LV.find(l => l.spec.locks) || { n: 99 }).n, firstBand = () => (LV.find(l => l.spec.doubles) || { n: 99 }).n;
+const failBonus = n => Math.min(6, 2 * ((SV.fails && SV.fails[n]) | 0));
 function stageTips(L) {
   const t = [];
   if (LVN === 1) t.push('山札の上のカードと「1つちがい」の数字をタップ！KとAもつながるよ');
   if (L.spec.open) t.push('カードが全部見えているよ。じっくり作戦を立てよう');
-  if (L.spec.locks) t.push('🔒 鍵つきカードは、🔑のカードを取るまで取れないよ');
-  if (L.spec.doubles) t.push('🟧 結束バンドのカードは2回当てると取れる（1回目でバンドが切れる）');
-  if (L.kind === 'boss' || L.kind === 'bigboss') t.push('山札が少なめ。アイテムも使ってね');
+  if (L.spec.locks && L.n === firstLock()) t.push('🔒 はじめての鍵つきカード！🔑のカードを取ると開くよ');
+  else if (L.spec.locks) t.push('🔒 鍵つきカードは、🔑のカードを取るまで取れないよ');
+  if (L.spec.doubles && L.n === firstBand()) t.push('🟧 はじめての結束バンド！2回当てると取れる（1回目でバンドが切れる）');
+  else if (L.spec.doubles) t.push('🟧 結束バンドのカードは2回当てると取れる');
+  if (L.kind === 'boss' || L.kind === 'bigboss') t.push('ボス現場！アイテムも使って、あわてずに');
+  if (failBonus(L.n)) t.push('💝 前回のざんねんな結果を考えて、山札を ' + failBonus(L.n) + ' 枚サービス！');
   return t.join('\n');
 }
 function openStart(n) {
@@ -237,7 +254,7 @@ function openStart(n) {
   closeOverlays(); $('ovStart').hidden = false;
   $('sTitle').textContent = (kindLabel(L) ? kindLabel(L) + ' ' : '') + 'ステージ ' + n;
   $('sName').textContent = AREAS[L.area].name + '・' + L.name;
-  $('sInfo').innerHTML = 'カード <b>' + L.cards + '</b> 枚・山札 <b>' + L.stock + '</b> 枚';
+  $('sInfo').innerHTML = 'カード <b>' + L.cards + '</b> 枚・山札 <b>' + (L.stock - 1) + '</b> 枚' + (failBonus(L.n) ? '（+' + failBonus(L.n) + '）' : '');
   $('sTip').textContent = stageTips(L);
   $('sStamp').src = stampSrc(L.kind === 'rest' ? 'kyukei' : L.kind === 'boss' || L.kind === 'bigboss' ? 'anzendaiichi' : 'shuppatsu');
   const st = SV.stars[n] || 0; $('sStars').innerHTML = [0, 1, 2].map(i => '<i class="' + (i < st ? 'on' : '') + '"></i>').join('');
@@ -247,6 +264,7 @@ $('sGo').onclick = () => { SFX.tick(); closeOverlays(); startLevel(LVN); };
 $('sBack').onclick = () => { SFX.tick(); closeOverlays(); };
 
 // ---------------------------------------------------------------- game
+let rescueUsed = false;
 let G = null, paused = false, busy = false, M = null, idleT = 0, ended = false;
 const tabEls = new Map(); let wasteEls = [], pile = null, dock = null, streakEl = null, sayEl = null, sayT = 0;
 const T = () => $('table');
@@ -254,7 +272,8 @@ function startLevel(n, seed) {
   clearBgm = false;
   LVN = n; const L = LV[n - 1];
   const deal = generate(L.spec, seed != null ? seed : L.seed);
-  G = new Game(deal); paused = false; busy = false; ended = false;
+  G = new Game(deal); paused = false; busy = false; ended = false; rescueUsed = false;
+  { const fb = failBonus(n); if (fb) G.addStock(helpCards(fb)); }
   $('lvlNo').textContent = (kindLabel(L) ? kindLabel(L) + ' ' : '') + 'ステージ ' + n; $('lvlName').textContent = L.name;
   $('scGame').className = 'screen area' + L.area + (L.kind === 'boss' || L.kind === 'bigboss' ? ' bossbg' : '');
   show('game');
@@ -319,9 +338,9 @@ function refresh() {
   }
   const n = G.stock.length; pile.innerHTML = (n ? '<span class="pb"></span>'.repeat(Math.min(3, n)) : '<span class="empty">からっぽ</span>') + '<b class="cnt">' + n + '</b>';
   pile.classList.toggle('none', !n);
-  const k = G.streak % 5, lv = G.streak >= 5 ? Math.floor(G.streak / 5) : 0;
-  streakEl.innerHTML = '<span>' + (G.streak ? '連続 <b>' + G.streak + '</b>' : '連続 0') + '</span><i>' + [0, 1, 2, 3, 4].map(i => '<u class="' + (i < k || (G.streak && k === 0) ? 'on' : '') + '"></u>').join('') + '</i>';
-  streakEl.classList.toggle('hot', G.streak >= 5); streakEl.dataset.lv = lv;
+  const SCN = STREAK_CARD, k = G.streak % SCN, lv = G.streak >= SCN ? Math.floor(G.streak / SCN) : 0;
+  streakEl.innerHTML = '<span>' + (G.streak ? '連続 <b>' + G.streak + '</b>' : '連続 0') + '</span><i>' + [...Array(SCN).keys()].map(i => '<u class="' + (i < k || (G.streak && k === 0) ? 'on' : '') + '"></u>').join('') + '</i>';
+  streakEl.classList.toggle('hot', G.streak >= SCN); streakEl.dataset.lv = lv;
   $('leftN').textContent = G.left; $('score').textContent = G.score.toLocaleString();
   buildBoostBar();
 }
@@ -395,19 +414,26 @@ function drawCard() {
   wasteEls.push(el); trimWaste(); SFX.draw(); if (k.bonus) floatText(M.wx + M.dw / 2, M.dy - 6, 'ボーナス', 'bonus');
   refresh(); checkStuck();
 }
+// helpful stock cards (shared by 山札+5, the free rescue and the retry service). aid:true = not counted for stars.
+function helpCards(n) {
+  const open = G.cards.filter(c => G.free(c)), list = [];
+  for (let i = 0; i < n; i++) { const o = open[(i * 3 + G.plays) % Math.max(1, open.length)]; const r = o && i < 3 ? (o.rank + (i % 2 ? 1 : 12)) % 13 : (G.plays * 7 + i * 5) % 13; list.push({ rank: r, suit: (i + G.plays) % 4, bonus: true, aid: true }); }
+  return list;
+}
 function checkStuck(now) {
   if (!G || !G.stuck()) return;
   busy = true;
   setTimeout(() => {
     busy = false; if (!G || !G.stuck() || screen !== 'game') return;
     const opts = [];
+    if (!rescueUsed) opts.push('free');
     if (cur() >= BOOST.plus5.u && inv('plus5')) opts.push('plus5');
     if (cur() >= BOOST.wild.u && inv('wild') && G.cards.some(c => G.free(c))) opts.push('wild');
     if (cur() >= BOOST.undo.u && inv('undo') && G.hist.length) opts.push('undo');
     if (!opts.length) { loseSeq(); return; }
     $('kLeft').textContent = G.left;
-    $('kBtns').innerHTML = opts.map(k => '<button class="big orange kbtn" data-k="' + k + '"><span class="ico">' + ICON[k] + '</span>' + BOOST[k].n + 'を使う（のこり' + inv(k) + '）</button>').join('');
-    $('kBtns').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { $('ovStuck').hidden = true; useBoost(b.dataset.k); });
+    $('kBtns').innerHTML = opts.map(k => k === 'free' ? '<button class="big green kbtn" data-k="free"><span class="ico">' + ICON.plus5 + '</span>山札+5 で続ける（無料・1回だけ）</button>' : '<button class="big orange kbtn" data-k="' + k + '"><span class="ico">' + ICON[k] + '</span>' + BOOST[k].n + 'を使う（のこり' + inv(k) + '）</button>').join('');
+    $('kBtns').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { $('ovStuck').hidden = true; if (b.dataset.k === 'free') freeRescue(); else useBoost(b.dataset.k); });
     $('ovStuck').hidden = false; say('山札がなくなりました…', 'chui');
   }, now ? 50 : 700 * SPD);
 }
@@ -433,16 +459,19 @@ function useBoost(k) {
   }
   if (k === 'wild') { G.wild(); SV.inv[k]--; persist(); spawnWild('アイテム'); refresh(); say('ワイルドカード！どれでもつながるよ', 'hokoku'); armIdle(); return; }
   if (k === 'plus5') {
-    // helpful cards: the first ones fit cards that are open right now
-    const open = G.cards.filter(c => G.free(c)), list = [];
-    for (let i = 0; i < 5; i++) { const o = open[(i * 3 + G.plays) % Math.max(1, open.length)]; const r = o && i < 3 ? (o.rank + (i % 2 ? 1 : 12)) % 13 : (G.plays * 7 + i * 5) % 13; list.push({ rank: r, suit: (i + G.plays) % 4, bonus: true }); }
+    const list = helpCards(5);
     G.addStock(list); SV.inv[k]--; persist(); SFX.bonus(); refresh(); floatText(M.sx + M.dw / 2, M.dy - 4, '山札+5', 'bonus'); say('カード、追加しました！', 'tochaku'); armIdle();
   }
+}
+function freeRescue() {
+  if (!G || G.status !== 'play' || rescueUsed) return; rescueUsed = true;
+  G.addStock(helpCards(5)); SFX.bonus(); refresh(); floatText(M.sx + M.dw / 2, M.dy - 4, '山札+5', 'bonus'); say('サービスでカードを追加！がんばろう！', 'tochaku'); armIdle();
 }
 // clear / fail
 async function winSeq() {
   ended = true; busy = true; clearTimeout(idleT);
-  const L = LV[LVN - 1], left = G.stock.length, stars = left >= L.t3 ? 3 : left >= L.t2 ? 2 : 1;
+  const L = LV[LVN - 1], left = G.stock.length, natural = G.stock.filter(k => !k.aid).length, stars = natural >= L.t3 ? 3 : natural >= L.t2 ? 2 : 1; // service/item cards do not count for stars
+  if (SV.fails && SV.fails[LVN]) delete SV.fails[LVN];
   say('完了しました！', 'kanryo', 2400); SFX.win(); setTimeout(bgmClearStart, 1300); banner('開通！', 'ステージクリア');
   await wait(900);
   // leftover stock -> bonus points, one card at a time
@@ -451,9 +480,9 @@ async function winSeq() {
   const first = !SV.stars[LVN]; const prevBest = SV.best[LVN] || 0;
   SV.stars[LVN] = Math.max(SV.stars[LVN] || 0, stars); SV.best[LVN] = Math.max(prevBest, G.score); SV.clears = (SV.clears | 0) + 1;
   const gifts = [];
-  if (first && (L.kind === 'boss' || L.kind === 'bigboss')) { const n = L.kind === 'bigboss' ? 3 : 1; for (const [k, d] of Object.entries(BOOST)) if (LVN >= d.u) { SV.inv[k] = inv(k) + n; gifts.push([k, n]); } }
-  const chests = Math.floor(starTotal() / 30); let chestGot = false;
-  if (chests > (SV.chest | 0)) { SV.chest = chests; chestGot = true; for (const [k, d] of Object.entries(BOOST)) if (unlocked() >= d.u) { SV.inv[k] = inv(k) + 1; gifts.push([k, 1]); } }
+  if (first && (L.kind === 'boss' || L.kind === 'bigboss')) { const n = L.kind === 'bigboss' ? 5 : 2; for (const [k, d] of Object.entries(BOOST)) if (LVN >= d.u) { SV.inv[k] = inv(k) + n; gifts.push([k, n]); } }
+  const chests = Math.floor(starTotal() / 20); let chestGot = false;
+  if (chests > (SV.chest | 0)) { SV.chest = chests; chestGot = true; for (const [k, d] of Object.entries(BOOST)) if (unlocked() >= d.u) { SV.inv[k] = inv(k) + 2; gifts.push([k, 2]); } }
   persist();
   await wait(300); if (screen !== 'game') return;
   $('wTitle').textContent = L.kind === 'boss' || L.kind === 'bigboss' ? 'ボス現場 開通！' : 'ステージ ' + LVN + ' 開通！';
@@ -466,7 +495,8 @@ async function winSeq() {
   for (let i = 0; i < stars; i++) setTimeout(() => { si[i].className = 'on'; SFX.star(i); }, 250 + i * 320);
 }
 function loseSeq() {
-  if (!G) return; ended = true; G.status = 'lost'; clearTimeout(idleT); SFX.lose();
+  if (!G) return; SV.fails = SV.fails || {}; SV.fails[LVN] = (SV.fails[LVN] | 0) + 1; persist();
+  ended = true; G.status = 'lost'; clearTimeout(idleT); SFX.lose();
   $('lLeft').textContent = G.left; $('ovLose').hidden = false;
 }
 $('wNext').onclick = () => { SFX.tick(); closeOverlays(); if (LVN < LV.length) openStart(LVN + 1); else show('map'); };
@@ -544,16 +574,17 @@ function renderMenu() {
     h += '<h4>🃏 ルール（トライピークス）</h4><p>下の山札の一番上のカードと<b>数字が1つちがい</b>のカードをタップすると取れるよ（例：7なら6か8）。<b>KとAもつながる</b>。マークは関係なし。</p>';
     h += '<p>上にカードが重なっていないカードだけ取れる。重なりがなくなると裏向きのカードが表になるよ。</p>';
     h += '<p>置けるカードがないときは<b>山札をタップ</b>して1枚めくろう（連続はリセット）。場のカードを全部取ったら開通！</p>';
-    h += '<h4>⭐ 星</h4><p>クリアで★1。山札を多くのこしてクリアすると★2・★3。のこった山札は1枚500点のボーナス。</p>';
-    h += '<h4>🔥 連続ボーナス</h4><p>山札をめくらずに続けて取ると連続アップ。5連続ごとに山札+1枚、10連続でワイルドカード！</p>';
+    h += '<h4>⭐ 星</h4><p>クリアで★1。山札を多くのこしてクリアすると★2・★3（アイテムやサービスで足した山札は数えないよ）。のこった山札は1枚500点のボーナス。</p>';
+    h += '<h4>💝 つまったら</h4><p>山札がなくなっても、1回のチャレンジにつき1回だけ<b>無料で山札+5</b>で続けられるよ。失敗するたびに次の挑戦で山札が+2枚（最大+6）サービスされ、クリアするとリセット。';
+    h += '<h4>🔥 連続ボーナス</h4><p>山札をめくらずに続けて取ると連続アップ。' + STREAK_CARD + '連続ごとに山札+1枚、' + STREAK_WILD + '連続でワイルドカード！</p>';
     h += '<h4>🚧 とくべつなカード</h4>';
-    h += '<div class="mrow"><span class="ico">' + LOCK_SVG + '</span><span>鍵つきカード<small>🔑のカードを取ると開く。それまでは取れない（ステージ8〜）</small></span></div>';
+    h += '<div class="mrow"><span class="ico">' + LOCK_SVG + '</span><span>鍵つきカード<small>🔑のカードを取ると開く。それまでは取れない（ステージ' + firstLock() + '〜）</small></span></div>';
     h += '<div class="mrow"><span class="ico">' + KEY_SVG + '</span><span>鍵のカード<small>取ると、そのステージの鍵が全部開く</small></span></div>';
-    h += '<div class="mrow"><span class="ico bandico"></span><span>結束バンド<small>1回目でバンドが切れて、2回目で取れる（ステージ14〜）</small></span></div>';
+    h += '<div class="mrow"><span class="ico bandico"></span><span>結束バンド<small>1回目でバンドが切れて、2回目で取れる（ステージ' + firstBand() + '〜）</small></span></div>';
     h += '<div class="mrow"><span class="ico">👑</span><span>ボス現場<small>10ステージごと。初クリアでアイテムがもらえる</small></span></div>';
     h += '<div class="mrow"><span class="ico">☕</span><span>ひと休み<small>カードが全部見えているやさしいステージ</small></span></div>';
   } else if (menuTab === 'item') {
-    h += '<p>アイテムは買えません。遊んでもらおう！<br>・使えるようになると3個プレゼント<br>・ボス初クリアで+1、大ボス初クリアで+3<br>・★を30個集めるごとに宝箱で+1</p>';
+    h += '<p>アイテムは買えません。遊んでもらおう！<br>・はじめから5個ずつ持っているよ<br>・ボス初クリアで+2、大ボス初クリアで+5<br>・★を20個集めるごとに宝箱で+2</p>';
     h += Object.entries(BOOST).map(([k, d]) => '<div class="mrow' + (c >= d.u ? '' : ' lock') + '"><span class="ico">' + ICON[k] + '</span><span>' + d.n + '<small>' + d.d + (c >= d.u ? '' : '（ステージ' + d.u + 'で解放）') + '</small></span><b class="cnt">' + (c >= d.u ? '×' + inv(k) : '🔒') + '</b></div>').join('');
     h += '<p style="font-size:12px;opacity:.8">※ワイルド・山札+5を使ったあとは、それより前には戻せません。</p>';
   } else if (menuTab === 'rec') {

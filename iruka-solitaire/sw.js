@@ -1,4 +1,4 @@
-const CACHE = 'iruka-solitaire-v2';
+const CACHE = 'iruka-solitaire-v3';
 const FILES = ['./', 'index.html', 'style.css', 'engine.js', 'levels.js', 'music.js', 'game.js', 'manifest.webmanifest', 'img/mascot.webp', 'img/st/anzendaiichi.webp', 'img/st/arigato.webp', 'img/st/chui.webp', 'img/st/hokoku.webp', 'img/st/kakunin.webp', 'img/st/kanryo.webp', 'img/st/kyukei.webp', 'img/st/modorimashita.webp', 'img/st/ohayo.webp', 'img/st/osakini.webp', 'img/st/otsukare.webp', 'img/st/ryokai.webp', 'img/st/shinkochu.webp', 'img/st/shochi.webp', 'img/st/shuppatsu.webp', 'img/st/taio.webp', 'img/st/tochaku.webp', 'img/st/yoroshiku.webp', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 const AUDIO = ['audio/muted-trumpet-moonlight.mp3', 'audio/smoky-piano-corner.mp3', 'audio/gentle-guitar-swing.mp3', 'audio/velvet-vibraphone.mp3', 'audio/last-call-blues.mp3', 'audio/rainy-window-ballad.mp3', 'audio/dawn-after-the-show.mp3'];
 // BGM songs (audio/*.mp3) are cached separately so one slow file can't break the install; served cache-first

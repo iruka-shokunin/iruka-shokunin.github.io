@@ -1,4 +1,4 @@
-/* 通信イルカのパズル 其の参 〜ソリティア〜 — BGM (v1.0.1)
+/* 通信イルカのパズル 其の参 〜ソリティア〜 — BGM (v1.0.2)
    Old-jazz songs made by the author with Suno (paid Pro plan), packed as MP3 files in audio/.
    Same player as 其の弐 (single <audio>; Web Audio gain on the web, element volume under file://; iOS unlock in a tap).
    Player API: IrukaMusic.Player(() => audioContext) -> play(id) / stop / setOn / setVolume / pause / kick.

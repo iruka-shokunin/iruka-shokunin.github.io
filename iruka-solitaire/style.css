@@ -249,6 +249,7 @@ html.app #boostBar{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 #scTitle{background:radial-gradient(circle at 50% 30%,#ffe9a8,#ffc95a 55%,#ff9f43)}
 .btn-row{display:flex;gap:8px}
 .big.orange,.orange.big{background:linear-gradient(#ffb24a,#ff8a2a);box-shadow:0 5px 0 #c25b00,0 8px 14px rgba(0,0,0,.2);color:#fff}
+.big.green,.green.big{background:linear-gradient(#5fd36a,#2fa53f);box-shadow:0 5px 0 #1d7a2b,0 8px 14px rgba(0,0,0,.2);color:#fff}
 /* game screen */
 #scGame{display:flex!important;flex-direction:column;background:linear-gradient(#2f8a5a 0%,#1f6e48 60%,#175a3b 100%)}
 #scGame[hidden]{display:none!important}

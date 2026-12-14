@@ -21,6 +21,7 @@ const LAYOUTS = {
   castle:  [[3, 11], [2, 4, 10, 12], [1, 3, 5, 9, 11, 13], [0, 2, 4, 6, 8, 10, 12, 14], [1, 3, 5, 7, 9, 11, 13]],
 };
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const STREAK_CARD = 4, STREAK_WILD = 8; // 1.0.2 (1.0.1: 5 and 10)
 const fits = (a, b) => { const d = Math.abs(a - b); return d === 1 || d === 12; };
 function buildCards(name) {
   const rows = LAYOUTS[name], cards = [];
@@ -113,9 +114,9 @@ class Game {
     if (c.hp > 0) ev.hit = 'band'; else { c.removed = true; ev.hit = 'clear'; if (c.key) { this.keyDone = true; ev.unlocked = true; } }
     this.streak++; this.plays++; if (this.streak > this.best) this.best = this.streak; ev.streak = this.streak;
     ev.points = 100 + 50 * Math.min(this.streak - 1, 12); this.score += ev.points;
-    // streak rewards: every 5 in a row adds a bonus card to the bottom of the stock; 10 in a row makes the waste wild
-    if (this.streak % 5 === 0) { this.stock.unshift({ rank: (c.rank + 6) % 13, suit: (c.suit + 1) % 4, bonus: true }); this.bonus++; ev.reward = 'card'; }
-    if (this.streak === 10 || (this.streak > 10 && this.streak % 10 === 0)) { this.waste.push({ wild: true }); ev.reward = 'wild'; }
+    // streak rewards: every STREAK_CARD (4) in a row adds a bonus card to the bottom of the stock; every STREAK_WILD (8) puts a wild card on the waste
+    if (this.streak % STREAK_CARD === 0) { this.stock.unshift({ rank: (c.rank + 6) % 13, suit: (c.suit + 1) % 4, bonus: true }); this.bonus++; ev.reward = 'card'; }
+    if (this.streak % STREAK_WILD === 0) { this.waste.push({ wild: true }); ev.reward = 'wild'; }
     if (this.left === 0) { this.status = 'won'; ev.won = true; this.score += 500 * this.stock.length; }
     return ev;
   }
@@ -189,6 +190,6 @@ function bot(deal, seed) {
   }
   return { won: g.status === 'won' || g.left === 0, left: g.stock.length, cards: g.left, score: g.score };
 }
-const api = { RANKS, SUITS, LAYOUTS, buildCards, generate, Game, solve, solvePath, bot, fits, rng };
+const api = { STREAK_CARD, STREAK_WILD, RANKS, SUITS, LAYOUTS, buildCards, generate, Game, solve, solvePath, bot, fits, rng };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SolEngine = api;
 })(typeof window !== 'undefined' ? window : this);
