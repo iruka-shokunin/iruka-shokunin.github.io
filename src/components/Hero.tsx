@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CHRISTMAS } from "../christmas.ts";
 import { useLang } from "../lang.tsx";
 import { ChristmasBanner, ChristmasMascotDecor } from "./Christmas.tsx";
+import { ShareButton } from "./ShareButton.tsx";
 import { Button } from "./ui/button.tsx";
 import { DrawingCanvas } from "./DrawingCanvas.tsx";
 import { useSecretTap } from "./ViewCounter.tsx";
@@ -47,6 +48,7 @@ export function Hero() {
             <Button asChild size="lg" variant="outline">
               <a href="#contact">{t.heroContact}</a>
             </Button>
+            <ShareButton />
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-[20rem] px-2 py-6 sm:max-w-[24rem]">
