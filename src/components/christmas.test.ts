@@ -7,17 +7,14 @@ import { ChristmasLights, ChristmasSnow } from "./Christmas.tsx";
 
 describe("christmas switch", () => {
   it("keeps the seasonal layer behind one flag", () => {
-    expect(CHRISTMAS).toBe(true);
+    expect(CHRISTMAS).toBe(false);
     expect(copy.ja.xmasBanner).toBe("メリークリスマス");
     expect(copy.en.xmasBanner).toBe("Merry Christmas");
     expect(copy.ja.xmasMascot).toBe("サンタ帽をかぶったイルカ");
     expect(copy.en.xmasMascot).toBe("Dolphin wearing a Santa hat");
-    const lights = renderToStaticMarkup(createElement(ChristmasLights));
-    const snow = renderToStaticMarkup(createElement(ChristmasSnow));
-    expect(lights).toContain("xmas-lights");
-    expect(lights).toContain("#1F8A3B");
-    expect(snow.match(/xmas-snow/g)?.length).toBe(1);
-    expect(snow.match(/<span/g)?.length).toBeGreaterThan(12);
-    expect(lights).not.toMatch(/Grok/i);
+    // Christmas is over: the seasonal layer stays off while the flag is false.
+    expect(renderToStaticMarkup(createElement(ChristmasLights))).toBe("");
+    expect(renderToStaticMarkup(createElement(ChristmasSnow))).toBe("");
+    expect(renderToStaticMarkup(createElement(ChristmasLights))).not.toMatch(/Grok/i);
   });
 });

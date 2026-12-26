@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { CHRISTMAS } from "../christmas.ts";
+import { NEWYEAR } from "../newyear.ts";
 import { useLang } from "../lang.tsx";
 import { ChristmasBanner, ChristmasMascotDecor } from "./Christmas.tsx";
+import { NewYearBanner, NewYearMascotDecor } from "./NewYear.tsx";
 import { ShareButton } from "./ShareButton.tsx";
 import { Button } from "./ui/button.tsx";
 import { DrawingCanvas } from "./DrawingCanvas.tsx";
@@ -32,6 +34,7 @@ export function Hero() {
             {t.heroKicker}
           </p>
           <ChristmasBanner />
+          <NewYearBanner />
           <h1 className="hero-in mt-5 font-display text-[clamp(1.9rem,8.6vw,4.8rem)] leading-[1.28]">
             <span className="block">
               <span className="pop-red inline-block -rotate-1">{t.heroMottoBefore}</span>
@@ -53,10 +56,10 @@ export function Hero() {
         </div>
         <div className="relative mx-auto w-full max-w-[20rem] px-2 py-6 sm:max-w-[24rem]">
           <div className="bob relative">
-            <div className={`overflow-hidden rounded-[1.6rem] border-4 border-black bg-yellow shadow-[8px_8px_0_#000] ${CHRISTMAS ? "xmas-frame" : ""}`}>
+            <div className={`overflow-hidden rounded-[1.6rem] border-4 border-black bg-yellow shadow-[8px_8px_0_#000] ${CHRISTMAS ? "xmas-frame" : NEWYEAR ? "ny-frame" : ""}`}>
               <img
-                src={CHRISTMAS ? "/iruka-santa.webp" : "/iruka-hero.webp"}
-                alt={CHRISTMAS ? t.xmasMascot : t.mascot}
+                src={CHRISTMAS ? "/iruka-santa.webp" : NEWYEAR ? "/iruka-newyear.webp" : "/iruka-hero.webp"}
+                alt={CHRISTMAS ? t.xmasMascot : NEWYEAR ? t.nyMascot : t.mascot}
                 width={800}
                 height={800}
                 decoding="async"
@@ -93,6 +96,7 @@ export function Hero() {
               <span className="relative px-2 text-center font-display text-[11px] leading-tight text-white">通信工事</span>
             </span>
             <ChristmasMascotDecor />
+            <NewYearMascotDecor />
           </div>
         </div>
       </div>

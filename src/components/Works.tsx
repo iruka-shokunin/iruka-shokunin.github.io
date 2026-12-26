@@ -8,13 +8,14 @@ import { Mascot } from "./Mascot.tsx";
 import { Button } from "./ui/button.tsx";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog.tsx";
 
-const FILTERS = ["all", "stamp", "puzzle", "jazz", "writing", "sns"] as const;
+const FILTERS = ["all", "stamp", "puzzle", "jazz", "video", "writing", "sns"] as const;
 type Filter = (typeof FILTERS)[number];
 
 const MOOD = {
   stamp: "wave",
   puzzle: "tile",
   jazz: "note",
+  video: "point",
   writing: "note",
   sns: "point",
 } as const;

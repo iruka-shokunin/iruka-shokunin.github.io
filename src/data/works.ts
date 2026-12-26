@@ -1,6 +1,6 @@
 import { liveStoreUrl, stickerSets, type StickerSet } from "./stickers.ts";
 
-export type WorkCategory = "stamp" | "puzzle" | "jazz" | "writing" | "sns";
+export type WorkCategory = "stamp" | "puzzle" | "jazz" | "video" | "writing" | "sns";
 
 export type WorkLink = {
   href: string;
@@ -151,6 +151,41 @@ export const works: Work[] = [
     ],
   },
   {
+    id: "puzzle-solitaire",
+    category: "puzzle",
+    titleJa: "通信イルカのパズル 其の参 ソリティア",
+    titleEn: "Telecom Dolphin Puzzle III: Solitaire",
+    summaryJa: "通信工事するイルカの、広告なしソリティア（トライピークス）。ブラウザで遊べます。",
+    summaryEn: "An ad-free tri-peaks solitaire with the telecom dolphin, playable in the browser.",
+    badgeJa: "ブラウザ",
+    badgeEn: "Browser",
+    accent: "orange",
+    links: [
+      {
+        href: "https://iruka-shokunin.github.io/iruka-solitaire/",
+        labelJa: "ソリティアを遊ぶ",
+        labelEn: "Play Solitaire",
+      },
+    ],
+    pending: false,
+    slides: [
+      {
+        titleJa: "トライピークスのソリティア",
+        titleEn: "Tri-peaks solitaire",
+        bodyJa:
+          "画面上の名前は「通信イルカのパズル 其の参 〜ソリティア〜」。広告なしで、ホーム画面に追加して遊べます。",
+        bodyEn:
+          "On the page it is called Telecom Dolphin Puzzle III: Solitaire. No ads, and it can be added to the home screen.",
+      },
+      {
+        titleJa: "BGMはジャズ",
+        titleEn: "Jazz background music",
+        bodyJa: "パズルの其の壱・其の弐と同じく、イルカ職人の作品として公開しています。",
+        bodyEn: "Published alongside Puzzle I and Puzzle II as part of the Iruka Shokunin works.",
+      },
+    ],
+  },
+  {
     id: "jazz",
     category: "jazz",
     titleJa: "Iruka Jazz Lounge",
@@ -172,6 +207,16 @@ export const works: Work[] = [
         labelJa: "Vol.1を見る",
         labelEn: "Watch Vol.1",
       },
+      {
+        href: "https://www.youtube.com/watch?v=Om0GZ1x7oUo",
+        labelJa: "最新作：聖夜から雪夜へ",
+        labelEn: "Latest: Christmas & Winter Jazz",
+      },
+      {
+        href: "https://www.youtube.com/@IrukaJazzLounge/shorts",
+        labelJa: "ジャズのShorts",
+        labelEn: "Jazz Shorts",
+      },
     ],
     pending: false,
     slides: [
@@ -191,6 +236,59 @@ export const works: Work[] = [
         bodyEn:
           "“1940s Jazz Lounge Vol.1” is about 80 minutes, instrumental. The public description says the tracks were made with Suno and then selected.",
       },
+      {
+        titleJa: "冬とクリスマスの作業用BGM",
+        titleEn: "Winter and Christmas background music",
+        bodyJa:
+          "その後、「雪の夜カフェで仕事終わりの1杯」（約70分）、「クリスマスジャズ・仕事終わりの1杯」（約75分）、「聖夜から雪夜へ」（約76分）を公開しました。短いジャズのShortsも並んでいます。",
+        bodyEn:
+          "Later uploads: a snowy-night cafe mix (about 70 minutes), a cozy Christmas jazz mix (about 75 minutes), and “Christmas & Winter Jazz” (about 76 minutes), plus short jazz Shorts.",
+      },
+    ],
+  },
+  {
+    id: "safety-shorts",
+    category: "video",
+    titleJa: "安全の鉄則 Shorts・イルカ職人クイズ",
+    titleEn: "Safety Rules Shorts & Iruka Quiz",
+    summaryJa: "イルカ職人のYouTubeチャンネルで公開中の縦型ショート動画です。",
+    summaryEn: "Vertical short videos published on the Iruka Shokunin YouTube channel.",
+    badgeJa: "YouTube Shorts",
+    badgeEn: "YouTube Shorts",
+    accent: "magenta",
+    links: [
+      {
+        href: "https://www.youtube.com/shorts/tlBfBQzPrPk",
+        labelJa: "安全の鉄則 p.2・3",
+        labelEn: "Safety Rules p.2–3",
+      },
+      {
+        href: "https://www.youtube.com/shorts/QFNCb6csJJQ",
+        labelJa: "イルカ職人クイズ",
+        labelEn: "Iruka Quiz",
+      },
+      {
+        href: "https://www.youtube.com/@IrukaShokunin/shorts",
+        labelJa: "チャンネルのShorts",
+        labelEn: "Channel Shorts",
+      },
+    ],
+    pending: false,
+    slides: [
+      {
+        titleJa: "安全の鉄則 p.2・3",
+        titleEn: "Safety Rules p.2–3",
+        bodyJa:
+          "「現場の事故は単純ミスから！安全宣言と3つの基本動作【安全の鉄則 p.2・3】」。安全宣言と3つの基本動作を、短い動画で伝えます。",
+        bodyEn:
+          "“Site accidents start from simple mistakes! The safety declaration and three basic actions.” A short video on the safety declaration and three basics.",
+      },
+      {
+        titleJa: "光ファイバーをつなぐのは、のり？ 熱？",
+        titleEn: "Glue or heat: how is optical fiber joined?",
+        bodyJa: "「光ファイバーをつなぐのは、のり？ 熱？｜イルカ職人クイズ」。続きの安全の鉄則Shortsは制作中です。",
+        bodyEn: "“Glue or heat: how is optical fiber joined? | Iruka Quiz.” More Safety Rules Shorts are in production.",
+      },
     ],
   },
   {
@@ -209,6 +307,16 @@ export const works: Work[] = [
         labelJa: "noteを開く",
         labelEn: "Open note",
       },
+      {
+        href: "https://note.com/irukashokunin/n/n4c8c7c52274b",
+        labelJa: "AI4人会議 第1回",
+        labelEn: "AI meeting, part 1",
+      },
+      {
+        href: "https://note.com/irukashokunin/n/nd6c9809c362f",
+        labelJa: "AI4人会議 第2回",
+        labelEn: "AI meeting, part 2",
+      },
     ],
     pending: false,
     slides: [
@@ -225,6 +333,14 @@ export const works: Work[] = [
         titleEn: "The note page",
         bodyJa: "記事の一覧は note のプロフィールから読めます。",
         bodyEn: "The article list lives on the note profile.",
+      },
+      {
+        titleJa: "AI会議シリーズと朝の連載",
+        titleEn: "AI meeting series and morning posts",
+        bodyJa:
+          "「スマホ1台で完結。AI4人会議で職人がパソコンを開かなくても回るようになった話」と「スマホ1台×AI4人会議 第2回：テストは合格でも、まだ出さない。」。ほかに、光回線の話の連載や、毎朝のAIとの仕事の工夫の記事があります。",
+        bodyEn:
+          "Two AI-meeting articles, plus the fiber-internet series and morning articles about working with AI.",
       },
     ],
   },

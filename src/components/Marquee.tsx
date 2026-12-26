@@ -1,4 +1,5 @@
 import { CHRISTMAS } from "../christmas.ts";
+import { NEWYEAR } from "../newyear.ts";
 import { useLang } from "../lang.tsx";
 
 export function Marquee() {
@@ -20,6 +21,10 @@ export function Marquee() {
               {CHRISTMAS ? (
                 <span aria-hidden="true" className="text-white">
                   ❄
+                </span>
+              ) : NEWYEAR ? (
+                <span aria-hidden="true" className="text-white">
+                  ❀
                 </span>
               ) : null}
             </span>

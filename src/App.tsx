@@ -6,6 +6,7 @@ import { BackToTop } from "./components/BackToTop.tsx";
 import { ContactForm } from "./components/ContactForm.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { ChristmasLights, ChristmasSnow } from "./components/Christmas.tsx";
+import { NewYearBand, NewYearFlecks } from "./components/NewYear.tsx";
 import { Header } from "./components/Header.tsx";
 import { Hero } from "./components/Hero.tsx";
 import { LineStamps } from "./components/LineStamps.tsx";
@@ -27,6 +28,8 @@ function Shell() {
       <Header />
       <ChristmasLights />
       <ChristmasSnow />
+      <NewYearBand />
+      <NewYearFlecks />
       <main id="content">
         <Hero />
         <Marquee />

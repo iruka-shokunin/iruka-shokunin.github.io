@@ -21,7 +21,8 @@ describe("stamp images", () => {
       expect(tickets).toContain(set.imageAlt);
     }
     expect(tickets).toContain("審査中・近日公開");
-    expect(tickets).toContain("/stamps/santa-dolphin.png");
+    expect(tickets).toContain("/stamps/newyear.png");
+    expect(tickets).not.toContain("/stamps/santa-dolphin.png");
     expect(tickets).not.toContain("49348722");
     expect(works).toContain("/iruka-hero.webp");
   });

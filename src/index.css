@@ -361,3 +361,95 @@ section[id] {
     scroll-margin-top: 5.75rem;
   }
 }
+
+/* お正月仕様 (2027). Active only while <html> has class "newyear". */
+.ny-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem 0.35rem;
+  background: #c8102e;
+  border-bottom: 4px solid #000;
+  pointer-events: none;
+}
+
+.ny-rope {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid #000;
+  background: repeating-linear-gradient(
+    115deg,
+    #d9b36a 0 7px,
+    #b8893f 7px 11px,
+    #e8c98a 11px 16px
+  );
+  box-shadow: 2px 2px 0 #000;
+}
+
+.ny-flecks {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.ny-flecks span {
+  position: absolute;
+  border: 1.5px solid #000;
+  transform: rotate(45deg);
+  animation: ny-fall linear infinite;
+}
+
+html.newyear body {
+  background-image:
+    radial-gradient(circle, rgba(200, 16, 46, 0.14) 0 1.6px, transparent 2px),
+    radial-gradient(circle, rgba(212, 160, 23, 0.22) 0 1.6px, transparent 2px);
+  background-size: 34px 34px, 46px 46px;
+  background-position: 0 0, 18px 22px;
+}
+
+html.newyear section[data-section] {
+  position: relative;
+}
+
+html.newyear section[data-section]::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #c8102e 0 14px,
+    #fffef8 14px 20px,
+    #d4a017 20px 34px,
+    #fffef8 34px 40px
+  );
+  border-bottom: 3px solid #000;
+}
+
+html.newyear .ny-frame {
+  box-shadow:
+    8px 8px 0 #000,
+    0 0 0 6px #fffef8,
+    0 0 0 10px #c8102e;
+}
+
+@keyframes ny-fall {
+  to {
+    transform: translateY(75vh) rotate(225deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-flecks span {
+    animation: none;
+  }
+}

@@ -6,8 +6,8 @@ const LIVE = [
   "https://store.line.me/stickershop/product/38206779/ja",
   "https://store.line.me/stickershop/product/38209491/ja",
   "https://store.line.me/stickershop/product/38211631/ja",
-  "https://store.line.me/stickershop/product/35991649/ja",
-  "https://store.line.me/stickershop/product/35991663/ja",
+  "https://store.line.me/stickershop/product/38741597/ja",
+  "https://store.line.me/stickershop/product/38741628/ja",
 ];
 
 describe("LINE sticker links", () => {
@@ -24,8 +24,9 @@ describe("LINE sticker links", () => {
       "/stamps/hakata.png",
       "/stamps/tohoku.png",
       "/stamps/nagoya.png",
-      "/stamps/dolphin-ryokai.png",
-      "/stamps/sc-yoshi.png",
+      "/stamps/genba-revised.png",
+      "/stamps/anzen-revised.png",
+      "/stamps/newyear.png",
     ]);
     expect(works.filter((work) => work.category === "stamp").map((work) => work.image)).toEqual(
       stickerSets.map((set) => set.image),

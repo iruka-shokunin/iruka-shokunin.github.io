@@ -8,8 +8,16 @@
  *   博多弁編    指定ID 49347016 は 404。公開は 38209491（HTTP 200）
  *   東北弁編    指定ID 49349546 は 404。公開は 38211631（HTTP 200）
  *   名古屋弁編  指定ID 49348722 は 404。制作者ページにも未掲載。リンクは出さない。
- *   Telecom Construction Dolphin        35991649（HTTP 200、プレビュー16枚）
- *   Telecom Construction Dolphin SC Edition  35991663（HTTP 200、プレビュー24枚）
+ *   Telecom Construction Dolphin        35991649（販売終了。「他の商品を見る」のみ）
+ *   Telecom Construction Dolphin SC Edition  35991663（販売終了。「他の商品を見る」のみ）
+ *
+ * 2026-12-26 に store.line.me を再確認した結果:
+ *   制作者ページの販売中は5セット:
+ *     あいさつ編 38206779 / 博多弁編 38209491 / 東北弁編 38211631
+ *     現場編（修正版） 38741597 / 安全確認編（修正版） 38741628
+ *   旧2セット 35991649・35991663 は販売終了のため、修正版2セットに差し替えた。
+ *   名古屋弁編 49348722 は 404 のまま（審査中）。
+ *   年末年始編（2026-12-18 審査提出）は制作者ページに未掲載。リンクは出さない。
  *
  * 制作者ページ（HTTP 200）:
  *   https://store.line.me/stickershop/author/6546799/ja
@@ -116,43 +124,61 @@ export const stickerSets: StickerSet[] = [
     creator: LINE_AUTHOR_NAME,
   },
   {
-    id: "dolphin",
-    image: "/stamps/dolphin-ryokai.png",
+    id: "genba-revised",
+    image: "/stamps/genba-revised.png",
     imageAlt: "了解です！",
-    titleJa: "Telecom Construction Dolphin",
-    titleEn: "Telecom Construction Dolphin",
+    titleJa: "通信工事イルカ 現場編（修正版）",
+    titleEn: "Telecom Dolphin: Field Edition (Revised)",
     summaryJa:
-      "通信工事のイルカが、安全を声に出す16枚。ストアの英語紹介は、安全意識を上げるスタンプ、です。",
+      "ヘルメット姿の通信工事イルカが、現場への連絡や作業の報告、安全のひと言を伝えます。16枚。",
     summaryEn:
-      "Sixteen stickers. The store’s English line: a dolphin doing communication work boosts its safety awareness.",
+      "The hard-hat dolphin sends site messages, work reports, and short safety lines. 16 stickers.",
     detailJa:
-      "2026年8月から販売されている、先のセットです。公開ページの題は Telecom Construction Dolphin。プレビューは16枚で、「了解です！」のような現場の返事が入っています。",
+      "以前の「Telecom Construction Dolphin」を描き直した修正版です。ストアの紹介文は「ヘルメット姿の通信工事イルカが、現場への連絡や作業の報告、安全のひと言を伝えます。」。公開ページのプレビューは16枚です。",
     detailEn:
-      "An earlier set, on sale since August 2026. The public title is Telecom Construction Dolphin, with 16 preview stickers, including site replies such as 「了解です！」.",
-    storeUrl: "https://store.line.me/stickershop/product/35991649/ja",
+      "A redrawn revision of the earlier “Telecom Construction Dolphin” set. The public preview shows 16 stickers.",
+    storeUrl: "https://store.line.me/stickershop/product/38741597/ja",
     status: "sale",
     verifiedLive: true,
     stickerCount: 16,
     creator: LINE_AUTHOR_NAME,
   },
   {
-    id: "sc",
-    image: "/stamps/sc-yoshi.png",
+    id: "anzen-revised",
+    image: "/stamps/anzen-revised.png",
     imageAlt: "指差呼称ヨシ！",
-    titleJa: "Telecom Construction Dolphin SC Edition",
-    titleEn: "Telecom Construction Dolphin SC Edition",
+    titleJa: "通信工事イルカ 安全確認編（修正版）",
+    titleEn: "Telecom Dolphin: Safety Check Edition (Revised)",
     summaryJa:
-      "安全確認の「ヨシ！」シリーズ。24枚。指差し確認の言葉が中心です。",
+      "ヘルメット姿の通信工事イルカが、指差呼称や安全確認のひと言を、現場の仲間へ伝えます。24枚。",
     summaryEn:
-      "The safety-check “Yoshi!” series. 24 stickers built around point-and-call phrases.",
+      "The hard-hat dolphin shares point-and-call and safety-check phrases with the crew. 24 stickers.",
     detailJa:
-      "公開ページの題は Telecom Construction Dolphin SC Edition。プレビューは24枚です。入っている言葉の例は「無線確認ヨシ！」「フルハーネスヨシ！」「カラーコーン設置ヨシ！」。",
+      "以前の「Telecom Construction Dolphin SC Edition」を描き直した、安全確認の「ヨシ！」シリーズの修正版です。公開ページのプレビューは24枚です。",
     detailEn:
-      "Public title: Telecom Construction Dolphin SC Edition. The preview has 24 stickers, including 「無線確認ヨシ！」, 「フルハーネスヨシ！」, and 「カラーコーン設置ヨシ！」.",
-    storeUrl: "https://store.line.me/stickershop/product/35991663/ja",
+      "A redrawn revision of the earlier “SC Edition”, the safety-check “Yoshi!” series. The public preview shows 24 stickers.",
+    storeUrl: "https://store.line.me/stickershop/product/38741628/ja",
     status: "sale",
     verifiedLive: true,
     stickerCount: 24,
+    creator: LINE_AUTHOR_NAME,
+  },
+  {
+    id: "newyear",
+    image: "/stamps/newyear.png",
+    imageAlt: "今年もお世話になりました",
+    titleJa: "通信工事イルカ 年末年始編",
+    titleEn: "Telecom Dolphin: Year-End and New Year",
+    summaryJa: "審査中・近日公開。謹賀新年や「今年もお世話になりました」など、年末年始のあいさつを集めました。",
+    summaryEn: "In review. Year-end and New Year greetings from the hard-hat dolphin.",
+    detailJa:
+      "年末年始編は2026年12月18日に審査へ出しました。2026年12月26日時点でLINE STOREの制作者ページにはまだ載っていないため、ストアへのリンクは出していません。",
+    detailEn:
+      "Submitted for review on December 18, 2026. As of December 26, 2026 it is not yet on the LINE STORE creator page, so there is no store link.",
+    storeUrl: "",
+    status: "review",
+    verifiedLive: false,
+    stickerCount: 16,
     creator: LINE_AUTHOR_NAME,
   },
 ];

@@ -1,4 +1,5 @@
 import { CHRISTMAS } from "../christmas.ts";
+import { NEWYEAR } from "../newyear.ts";
 import { liveStoreUrl, stickerSets } from "../data/stickers.ts";
 import { useLang } from "../lang.tsx";
 import { cn } from "../lib/utils.ts";
@@ -11,7 +12,7 @@ export function LineStamps() {
   return (
     <section id="stickers" data-section="stickers" className="overflow-hidden bg-cyan px-4 py-16 text-white sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <div className={CHRISTMAS ? "relative pr-20 sm:pr-28" : undefined}>
+        <div className={CHRISTMAS || NEWYEAR ? "relative pr-20 sm:pr-28" : undefined}>
           {CHRISTMAS ? (
             <img
               src="/stamps/santa-dolphin.png"
@@ -19,6 +20,14 @@ export function LineStamps() {
               width={324}
               height={320}
               className="pointer-events-none absolute top-0 right-0 h-16 w-16 object-contain sm:h-24 sm:w-24"
+            />
+          ) : NEWYEAR ? (
+            <img
+              src="/stamps/newyear.png"
+              alt="今年もお世話になりました"
+              width={370}
+              height={320}
+              className="pointer-events-none absolute top-0 right-0 h-16 w-auto object-contain sm:h-24"
             />
           ) : null}
           <p className="font-grotesk text-5xl leading-none font-bold text-yellow sm:text-6xl">{t.stickersKicker}</p>
